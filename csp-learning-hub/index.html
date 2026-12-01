@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#635bdb">
+  <meta name="description" content="One place to explore AP CSP. An interactive workspace for binary, encoding, networking, programming and vocabulary.">
+  <title>CSP Studio · Learning directory</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="site.css">
+  <script src="catalog.js" defer></script>
+  <script src="app.js" defer></script>
+<link rel="stylesheet" href="assets/word-hints.css">
+<script src="assets/hint-terms.js" defer></script>
+<script src="assets/word-hints.js" defer></script>
+<link rel="stylesheet" href="assets/readability.css">
+</head>
+<body data-page="directory">
+  <a class="skip-link" href="#main">Skip to learning directory</a>
+  <aside class="sidebar" id="sidebar" aria-label="Learning navigation"></aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbar-left"><button class="icon-button menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar" data-menu></button><span class="breadcrumb">Learning space <span>/</span> <b id="breadcrumb-title">Resource directory</b></span></div>
+      <div class="topbar-right"><span class="live-dot"></span><span>AP Computer Science Principles</span><span class="avatar" aria-label="CSP Studio">CS</span></div>
+    </header>
+    <main id="main" class="directory-main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy"><div class="eyebrow"><span></span> YOUR IDEAS, CONNECTED</div><h1 id="hero-title">Connect the ideas.<br>Build your understanding<span>.</span></h1><p>From a single bit to the entire internet. <br class="mobile-break">Explore, experiment and make computer science click.</p><a class="primary-button" id="start-link" href="learn.html?lab=binary">Start exploring <span aria-hidden="true">↗</span></a><span class="hero-note">Small steps. Stronger understanding.</span></div>
+        <div class="learning-map" aria-label="A learning map connecting data, networks, code, words and creation">
+          <div class="map-caption"><span>THE LEARNING MAP</span><span>01 — 05</span></div>
+          <svg class="map-lines" viewBox="0 0 430 264" fill="none" aria-hidden="true"><path d="M94 76H217V127H337M94 76V204H217V127M217 127V204H337V127" stroke="#d4d1ed" stroke-width="1.5" stroke-dasharray="4 5"/><circle cx="217" cy="127" r="45" fill="#f5f3ff"/><circle cx="217" cy="127" r="36" fill="#fff" stroke="#ddd8fa"/><path d="m202 127 10 10 20-20" stroke="#7568df" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="map-node node-data"><span class="node-symbol">01</span><span>Data<span>DATA</span></span></div><div class="map-node node-network"><span class="node-symbol">⌘</span><span>Networks<span>NETWORKS</span></span></div><div class="map-node node-code"><span class="node-symbol">{ }</span><span>Code<span>CODE</span></span></div><div class="map-node node-words"><span class="node-symbol">Aa</span><span>Words<span>WORDS</span></span></div><div class="map-node node-build"><span class="node-symbol">✧</span><span>Build<span>BUILD</span></span></div>
+          <div class="map-foot"><span class="map-dot"></span> EVERY SMALL STEP CONNECTS.</div>
+        </div>
+      </section>
+      <section class="overview" aria-label="Collection overview"><div><span class="stat-icon purple" data-icon="layers"></span><strong id="total-count">15</strong><span>Learning modules<small>Start a new exploration</small></span></div><div><span class="stat-icon blue" data-icon="compass"></span><strong>4</strong><span>Knowledge themes<small>From foundations to practice</small></span></div><div><span class="stat-icon green" data-icon="book"></span><strong>96</strong><span>Core terms<small>CSP and network vocabulary</small></span></div></section>
+      <section class="catalog-section" id="catalog" aria-labelledby="catalog-title">
+        <div class="section-title"><div><div class="eyebrow muted">EXPLORE THE COLLECTION</div><h2 id="catalog-title">Choose your next step</h2></div><label class="search-box"><span data-icon="search"></span><input id="search" type="search" placeholder="Search a topic, term or skill…" aria-label="Search resources"><kbd>/</kbd></label></div>
+        <div class="catalog-toolbar"><div class="filter-tabs" id="filters" role="group" aria-label="Filter by topic"></div><span class="result-count" id="result-count" role="status" aria-live="polite"></span></div>
+        <div class="lesson-grid" id="lesson-grid"></div>
+        <div class="empty-state" id="empty-state" hidden><span data-icon="search"></span><h3>No matching resources</h3><p>Try a different keyword or explore all resources.</p><button class="secondary-button" id="clear-filters" type="button">Explore all resources</button></div>
+      </section>
+      <section class="path-banner"><span class="path-icon" data-icon="compass"></span><div><h3>New here? Start with a single bit.</h3><p>Binary → Data encoding → Data compression: connect the foundations, one step at a time.</p></div><a href="learn.html?lab=binary">Follow the learning path <span aria-hidden="true">→</span></a></section>
+      <footer class="site-footer"><span>CSP STUDIO <span>·</span> Learn by doing. Create with understanding.</span><span>Learning records stay in this browser <span class="footer-dot">●</span></span></footer>
+      <noscript><p class="noscript-message">The directory requires JavaScript. You can also open <a href="lessons/binary/index.html">Binary</a>, <a href="lessons/encoding/index.html">Encoding</a>, <a href="lessons/network-practice/index.html">Network practice</a>.</p></noscript>
+    </main>
+  </div>
+  <div class="mobile-scrim" data-close-menu></div>
+</body>
+</html>

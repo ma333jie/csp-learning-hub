@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-csp-lesson="encoding">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="An interactive AP CSP lab for learning text, image, and sound encoding." />
+    <title>Encoding Lab | AP CSP</title>
+    <link rel="stylesheet" href="lab.css" />
+  <link rel="stylesheet" href="../../assets/lesson-theme.css">
+<link rel="stylesheet" href="../../assets/word-hints.css">
+<script src="../../assets/hint-terms.js" defer></script>
+<script src="../../assets/word-hints.js" defer></script>
+<script src="../../assets/lesson-bridge.js" defer></script>
+<link rel="stylesheet" href="../../assets/readability.css">
+</head>
+  <body data-page="home">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Encoding Lab home">
+        <span class="brand-mark" aria-hidden="true">01</span>
+        <span>Encoding Lab</span>
+      </a>
+      <nav class="site-nav" aria-label="Lab navigation">
+        <a class="active" href="index.html">Contents</a>
+        <a href="text.html">Text</a>
+        <a href="digitization.html">Digitization</a>
+        <a href="image.html">Image</a>
+        <a href="sound.html">Sound</a>
+        <a href="results.html">Results</a>
+      </nav>
+      <div class="score-chip" aria-label="Current score">
+        <span>Score</span>
+        <strong data-score>0 / 100</strong>
+      </div>
+    </header>
+
+    <main>
+      <section class="home-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">AP Computer Science Principles</p>
+          <h1>How does a computer turn the world into bits?</h1>
+          <p class="hero-lead">
+            Explore how text, pictures, and sound become patterns of 0s and 1s.
+            Experiment, encode, decode, and earn up to 100 points.
+          </p>
+        </div>
+
+        <form class="name-card" id="nameForm">
+          <div>
+            <p class="eyebrow">Start the lab</p>
+            <h2>Enter your name</h2>
+            <p>Your information stays in this browser tab and is not sent anywhere.</p>
+          </div>
+          <div class="name-entry">
+            <label for="studentName">Student name</label>
+            <div class="input-action">
+              <input id="studentName" name="studentName" type="text" maxlength="60" autocomplete="name" placeholder="Your name" required />
+              <button class="primary-button" type="submit">Begin lab</button>
+            </div>
+            <p class="form-message" id="nameMessage" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="page-shell contents-section" aria-labelledby="contents-heading">
+        <div class="section-heading">
+          <p class="eyebrow">Table of contents</p>
+          <h2 id="contents-heading">From continuous information to bits</h2>
+          <p>Begin with text, then learn digitization before applying it to images and sound.</p>
+        </div>
+
+        <div class="module-grid">
+          <a class="module-card" href="text.html" data-needs-name>
+            <span class="module-number">01</span>
+            <div>
+              <p class="module-kicker">Characters → numbers → bits</p>
+              <h3>Text Encoding</h3>
+              <p>Use ASCII to encode and decode characters and calculate text size.</p>
+            </div>
+            <span class="module-link">Open text lab <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="module-card digitization-module" href="digitization.html" data-needs-name>
+            <span class="module-number">02</span>
+            <div>
+              <p class="module-kicker">Continuous → discrete</p>
+              <h3>Digitization</h3>
+              <p>Distinguish analog information from digital data, then explore sampling and quantization.</p>
+            </div>
+            <span class="module-link">Open digitization lab <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="module-card" href="image.html" data-needs-name>
+            <span class="module-number">03</span>
+            <div>
+              <p class="module-kicker">Scene → pixels → colors</p>
+              <h3>Image Encoding</h3>
+              <p>Sample a picture, quantize colors, decode a binary face, and calculate size.</p>
+            </div>
+            <span class="module-link">Open image lab <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="module-card" href="sound.html" data-needs-name>
+            <span class="module-number">04</span>
+            <div>
+              <p class="module-kicker">Wave → samples → values</p>
+              <h3>Sound Encoding</h3>
+              <p>See how sampling and quantization turn an analog wave into digital data.</p>
+            </div>
+            <span class="module-link">Open sound lab <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+
+        <aside class="lab-rules">
+          <div><strong>10</strong><span>scored challenges</span></div>
+          <div><strong>10</strong><span>points each</span></div>
+          <div><strong>2</strong><span>attempts per challenge</span></div>
+          <p>A correct answer earns all 10 points on either attempt.</p>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer"><p>Interactive Encoding Lab · AP CSP</p></footer>
+    <script src="lab.js"></script>
+  </body>
+</html>

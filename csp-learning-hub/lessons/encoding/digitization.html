@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en" data-csp-lesson="encoding">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Digitization | Encoding Lab</title>
+    <link rel="stylesheet" href="lab.css" />
+  <link rel="stylesheet" href="../../assets/lesson-theme.css">
+<link rel="stylesheet" href="../../assets/word-hints.css">
+<script src="../../assets/hint-terms.js" defer></script>
+<script src="../../assets/word-hints.js" defer></script>
+<script src="../../assets/lesson-bridge.js" defer></script>
+<link rel="stylesheet" href="../../assets/readability.css">
+</head>
+  <body data-page="digitization" data-requires-name="true">
+    <header class="site-header">
+      <a class="brand" href="index.html"><span class="brand-mark">01</span><span>Encoding Lab</span></a>
+      <nav class="site-nav" aria-label="Lab navigation">
+        <a href="index.html">Contents</a>
+        <a href="text.html">Text</a>
+        <a class="active" href="digitization.html">Digitization</a>
+        <a href="image.html">Image</a>
+        <a href="sound.html">Sound</a>
+        <a href="results.html">Results</a>
+      </nav>
+      <div class="score-chip"><span>Score</span><strong data-score>0 / 100</strong></div>
+    </header>
+
+    <main class="page-shell">
+      <section class="page-intro">
+        <div>
+          <p class="eyebrow">Section 2 · Digitization</p>
+          <h1>Analog information and digital data</h1>
+          <p>
+            Before encoding images and sound, learn how computers represent
+            continuously changing information with discrete values.
+          </p>
+        </div>
+        <div class="student-label">Working as <strong data-student-name>Student</strong></div>
+      </section>
+
+      <section class="analog-digital-grid" aria-label="Analog and digital comparison">
+        <article class="signal-definition analog-definition">
+          <span class="step-label">Analog</span>
+          <h2>Continuous values</h2>
+          <svg class="definition-wave" viewBox="0 0 500 130" role="img" aria-label="A smooth analog signal">
+            <path d="M0 66 C42 5,84 5,126 66 S210 127,252 66 S336 5,378 66 S462 127,500 66" />
+          </svg>
+          <p>
+            Analog information changes smoothly. Between two values, another
+            possible value can exist.
+          </p>
+          <ul>
+            <li>Continuous in time or value</li>
+            <li>Common in physical measurements</li>
+            <li>Examples: air pressure, light intensity, temperature</li>
+          </ul>
+        </article>
+
+        <article class="signal-definition digital-definition">
+          <span class="step-label">Digital</span>
+          <h2>Discrete values</h2>
+          <div class="digital-blocks" aria-label="A sequence of discrete binary values">
+            <span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span>
+          </div>
+          <p>
+            Digital data uses separate, countable values. Computers ultimately
+            represent those values with bits.
+          </p>
+          <ul>
+            <li>Uses a fixed set of symbols or levels</li>
+            <li>Can be copied and processed by a computer</li>
+            <li>Examples: ASCII codes, pixel values, stored samples</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="interactive-card" aria-labelledby="digitization-process-title">
+        <div class="card-heading">
+          <div>
+            <span class="step-label">The process</span>
+            <h2 id="digitization-process-title">How analog information becomes digital</h2>
+          </div>
+          <p>Sampling chooses when or where to measure. Quantization chooses an allowed value.</p>
+        </div>
+        <div class="process-flow" aria-label="Four stages of digitization">
+          <div><strong>1</strong><span>Analog source</span><small>A continuously changing signal</small></div>
+          <i aria-hidden="true">→</i>
+          <div><strong>2</strong><span>Sample</span><small>Measure at selected positions or times</small></div>
+          <i aria-hidden="true">→</i>
+          <div><strong>3</strong><span>Quantize</span><small>Round to an available level</small></div>
+          <i aria-hidden="true">→</i>
+          <div><strong>4</strong><span>Encode</span><small>Store each value as bits</small></div>
+        </div>
+      </section>
+
+      <section class="interactive-card" aria-labelledby="clock-comparison-title">
+        <div class="card-heading">
+          <div>
+            <span class="step-label">Compare</span>
+            <h2 id="clock-comparison-title">Traditional clock and digital clock</h2>
+          </div>
+          <p>Both clocks represent time, but they display the information in different ways.</p>
+        </div>
+        <div class="clock-comparison">
+          <article class="clock-example">
+            <span class="clock-type">Analog display</span>
+            <div class="analog-clock" aria-label="A traditional clock with continuously moving hands">
+              <span class="clock-number n12">12</span>
+              <span class="clock-number n3">3</span>
+              <span class="clock-number n6">6</span>
+              <span class="clock-number n9">9</span>
+              <i class="clock-hand hour-hand" id="hourHand"></i>
+              <i class="clock-hand minute-hand" id="minuteHand"></i>
+              <i class="clock-hand second-hand" id="secondHand"></i>
+              <b class="clock-center"></b>
+            </div>
+            <h3>Position changes continuously</h3>
+            <p>The hands sweep through every position between two marked times.</p>
+          </article>
+          <div class="comparison-arrow" aria-hidden="true">↔</div>
+          <article class="clock-example">
+            <span class="clock-type">Digital display</span>
+            <div class="digital-clock" id="digitalClock" aria-label="A digital clock showing separate numerical values">
+              <span id="digitalClockTime">09:41:26</span>
+            </div>
+            <h3>Numbers change in steps</h3>
+            <p>The display uses separate digits and updates from one represented value to the next.</p>
+          </article>
+        </div>
+        <p class="micro-note">
+          The traditional clock is used here as a model of continuous
+          representation. The digital clock displays time with discrete symbols.
+        </p>
+      </section>
+
+      <section class="classification-section" aria-labelledby="classification-title">
+        <div class="section-heading">
+          <p class="eyebrow">Check your understanding</p>
+          <h2 id="classification-title">Analog or digital?</h2>
+          <p>Classify each example. You may change your answer; this practice does not affect your score.</p>
+        </div>
+        <div class="classification-grid">
+          <article class="classification-card" data-correct="analog">
+            <h3>Air pressure reaching a microphone</h3>
+            <p>The pressure changes smoothly before the microphone signal is sampled.</p>
+            <div><button type="button" data-choice="analog">Analog</button><button type="button" data-choice="digital">Digital</button></div>
+            <output aria-live="polite"></output>
+          </article>
+          <article class="classification-card" data-correct="digital">
+            <h3>An MP3 file stored on a computer</h3>
+            <p>The file is represented by a sequence of bits.</p>
+            <div><button type="button" data-choice="analog">Analog</button><button type="button" data-choice="digital">Digital</button></div>
+            <output aria-live="polite"></output>
+          </article>
+          <article class="classification-card" data-correct="analog">
+            <h3>The height of mercury in a thermometer</h3>
+            <p>The physical liquid level can change continuously.</p>
+            <div><button type="button" data-choice="analog">Analog</button><button type="button" data-choice="digital">Digital</button></div>
+            <output aria-live="polite"></output>
+          </article>
+          <article class="classification-card" data-correct="digital">
+            <h3>A photo stored as pixel RGB values</h3>
+            <p>Each pixel is assigned values from a fixed numerical range.</p>
+            <div><button type="button" data-choice="analog">Analog</button><button type="button" data-choice="digital">Digital</button></div>
+            <output aria-live="polite"></output>
+          </article>
+          <article class="classification-card" data-correct="analog">
+            <h3>Light intensity in a real scene</h3>
+            <p>The physical brightness can vary smoothly across the scene.</p>
+            <div><button type="button" data-choice="analog">Analog</button><button type="button" data-choice="digital">Digital</button></div>
+            <output aria-live="polite"></output>
+          </article>
+          <article class="classification-card" data-correct="digital">
+            <h3>A text file containing ASCII codes</h3>
+            <p>Every stored character is represented by a particular bit pattern.</p>
+            <div><button type="button" data-choice="analog">Analog</button><button type="button" data-choice="digital">Digital</button></div>
+            <output aria-live="polite"></output>
+          </article>
+        </div>
+      </section>
+
+      <section class="challenge-section" aria-labelledby="digitization-challenges">
+        <div class="section-heading">
+          <p class="eyebrow">Score points</p>
+          <h2 id="digitization-challenges">Digitization challenge</h2>
+          <p>You have two attempts. Either attempt can earn all 10 points.</p>
+        </div>
+
+        <div class="question-list">
+          <form class="question-card choice-question" data-question-id="digitization-1" data-answer="continuous-discrete">
+            <div class="question-top"><span>1</span><strong>10 points</strong></div>
+            <h3>Which statement correctly distinguishes analog information from digital data?</h3>
+            <label class="choice">
+              <input type="radio" name="answer" value="continuous-discrete" />
+              <span>Analog information can vary continuously; digital data uses discrete values.</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="answer" value="bits-continuous" />
+              <span>Analog information uses only bits; digital data always changes continuously.</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="answer" value="same" />
+              <span>Analog information and digital data are two names for exactly the same representation.</span>
+            </label>
+            <button class="primary-button" type="submit">Check answer</button>
+            <p class="question-feedback" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="knowledge-note">
+        <div class="formula-icon" aria-hidden="true">A→D</div>
+        <div>
+          <h2>Remember the distinction</h2>
+          <p>
+            <strong>Analog describes continuous information.</strong>
+            <strong>Digital describes discrete data.</strong> Sampling and
+            quantization create a digital approximation of analog information.
+          </p>
+        </div>
+      </section>
+
+      <nav class="page-navigation" aria-label="Section navigation">
+        <a class="text-link" href="text.html">← Text encoding</a>
+        <a class="primary-button" href="image.html">Continue to image encoding →</a>
+      </nav>
+    </main>
+
+    <footer class="site-footer"><p>Section 2 of 4 · Digitization</p></footer>
+    <script src="lab.js"></script>
+  </body>
+</html>

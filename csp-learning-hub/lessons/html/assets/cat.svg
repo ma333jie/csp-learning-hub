@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title desc">
+  <title id="title">小猫小橘坐在窗边</title>
+  <desc id="desc">一只橘色小猫坐在有阳光和绿叶的窗边</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfeaff"/>
+      <stop offset="1" stop-color="#fff2cf"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb24f"/>
+      <stop offset="1" stop-color="#df742e"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" rx="30" fill="#f5eadb"/>
+  <rect x="42" y="38" width="556" height="324" rx="20" fill="url(#sky)" stroke="#6e48d8" stroke-width="8"/>
+  <path d="M320 42v316M46 199h548" stroke="#fff" stroke-width="9" opacity=".9"/>
+  <circle cx="495" cy="103" r="38" fill="#ffd366"/>
+  <g fill="#61a56b">
+    <ellipse cx="95" cy="270" rx="23" ry="54" transform="rotate(-35 95 270)"/>
+    <ellipse cx="137" cy="286" rx="20" ry="48" transform="rotate(32 137 286)"/>
+    <ellipse cx="540" cy="275" rx="24" ry="56" transform="rotate(31 540 275)"/>
+  </g>
+  <rect x="20" y="352" width="600" height="40" rx="16" fill="#8d5a42"/>
+  <g stroke="#8f4625" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M235 221l20-71 53 46z" fill="url(#fur)"/>
+    <path d="M404 220l-15-70-55 45z" fill="url(#fur)"/>
+    <ellipse cx="322" cy="244" rx="92" ry="78" fill="url(#fur)"/>
+    <path d="M262 298c-17 25-28 64-23 104h171c3-50-13-87-33-111-30 17-84 19-115 7z" fill="url(#fur)"/>
+    <path d="M405 336c70-33 105 15 79 57-16 25-50 24-67 10" fill="none" stroke="#df742e" stroke-width="28"/>
+    <path d="M276 187l17 23M318 171v30M369 185l-18 24" fill="none"/>
+    <path d="M277 333l27 13M363 333l-27 13" fill="none"/>
+  </g>
+  <g fill="#2f2740">
+    <ellipse cx="287" cy="238" rx="9" ry="13"/>
+    <ellipse cx="357" cy="238" rx="9" ry="13"/>
+  </g>
+  <path d="M314 263l8 7 8-7" fill="#e87576" stroke="#8f4625" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M322 270v12m0 0c-13 12-25 8-30 2m30-2c13 12 25 8 30 2" fill="none" stroke="#8f4625" stroke-width="4" stroke-linecap="round"/>
+  <g stroke="#8f4625" stroke-width="3" stroke-linecap="round">
+    <path d="M282 269l-56-8M283 279l-58 8M362 269l56-8M361 279l58 8"/>
+  </g>
+  <ellipse cx="322" cy="388" rx="112" ry="18" fill="#5d3426" opacity=".18"/>
+</svg>

@@ -1,0 +1,218 @@
+/* Shared reading scale: dark body text, clear secondary text and larger labels. */
+:root {
+  --ink: #172033;
+  --text: #172033;
+  --muted: #505b70;
+}
+
+html { font-size: 18px; }
+body { font-size: 17px; }
+
+/* Directory and learning shell. Decorative map labels keep their own scale. */
+body[data-page] {
+  --sidebar: 260px;
+  --purple: #5942a8;
+  --blue: #2a639b;
+  --orange: #925222;
+  --green: #287358;
+  --pink: #924677;
+}
+body[data-page] :is(h1, h2, h3) { color: #182238; }
+body[data-page] .brand { font-size: 24px; }
+body[data-page] .brand small { color: #536078; font-size: 9px; line-height: 1.5; letter-spacing: .65px; }
+body[data-page] .sidebar { padding-top: 27px; }
+body[data-page] .sidebar-section-label { color: #505b70; font-size: 11px; font-weight: 650; letter-spacing: .65px; }
+body[data-page] .sidebar-section-label > span { color: #59637a; font-size: 11px; }
+body[data-page] .side-nav a { color: #3f4a60; font-size: 14px; line-height: 1.5; min-height: 49px; }
+body[data-page] .side-nav a.active { color: #493ba6; font-weight: 650; }
+body[data-page] :is(.side-count, .category-count) { color: #505a70; font-size: 12px; }
+body[data-page] :is(.recent-empty, .recent-item) { color: #505b70; font-size: 13px; line-height: 1.7; }
+body[data-page] .studio-note h3 { font-size: 15px; color: #2d3550; }
+body[data-page] .studio-note p { font-size: 13px; color: #505b70; }
+body[data-page] .studio-note a { color: #493ba6; font-size: 13px; }
+body[data-page] .sidebar-footer { color: #505b70; font-size: 10px; white-space: normal; }
+body[data-page] .breadcrumb { color: #505b70; font-size: 13px; }
+body[data-page] .breadcrumb b { color: #29374e; font-weight: 600; }
+body[data-page] .breadcrumb span { color: #6a7487; }
+body[data-page] .topbar-right { color: #505b70; font-size: 12px; }
+body[data-page] .topbar-right > span:not(.avatar) { color: #505b70; font-size: 11px; }
+body[data-page] .avatar { color: #514195; font-size: 12px; }
+body[data-page] .hero h1 { font-size: clamp(36px, 3.4vw, 50px); line-height: 1.25; }
+body[data-page] .hero-copy > p { color: #465268; font-size: 16px; line-height: 1.85; }
+body[data-page] .eyebrow { color: #61517f; font-size: 11px; letter-spacing: 1.3px; }
+body[data-page] .primary-button { font-size: 14px; min-height: 46px; padding: 12px 18px; }
+body[data-page] .hero-note { display: block; color: #505b70; font-size: 13px; margin: 12px 0 0; line-height: 1.6; }
+body[data-page] .map-node { color: #3d465d; font-size: 11px; }
+body[data-page] .map-node > span:nth-child(2) > span { color: #6b637c; }
+body[data-page] .node-build > span:nth-child(2) { color: #6b637c; }
+body[data-page] .overview { gap: 15px; }
+body[data-page] .overview > div { gap: 12px; }
+body[data-page] .overview > div + div { padding-left: 20px; }
+body[data-page] .overview strong { color: #202b40; font-size: 31px; }
+body[data-page] .overview > div > span:last-child { color: #36445a; font-size: 13px; line-height: 1.5; }
+body[data-page] .overview small { color: #505b70; font-size: 11px; line-height: 1.55; }
+body[data-page] h2 { font-size: 27px; line-height: 1.35; }
+body[data-page] .search-box { height: 44px; max-width: 320px; }
+body[data-page] .search-box input { color: #27364c; font-size: 14px; }
+body[data-page] .search-box input::placeholder { color: #596478; opacity: 1; }
+body[data-page] .search-box > span { color: #596478; }
+body[data-page] .search-box kbd { color: #596478; font-size: 12px; }
+body[data-page] .catalog-toolbar { align-items: flex-start; gap: 14px; }
+body[data-page] .filter-tabs { gap: 6px; }
+body[data-page] .filter-tabs button { color: #465268; font-size: 13px; min-height: 36px; padding: 7px 10px; }
+body[data-page] .filter-tabs button[aria-pressed="true"] { color: #493ba6; font-weight: 650; }
+body[data-page] .filter-tabs button > span { color: inherit; font-size: 11px; opacity: 1; }
+body[data-page] .result-count { color: #505b70; font-size: 12px; padding-top: 9px; }
+body[data-page] .lesson-kind { color: var(--tone); font-size: 12px; opacity: 1; }
+body[data-page] .lesson-kind svg { width: 15px; height: 15px; }
+body[data-page] .bookmark-button { width: 30px; height: 30px; color: #6b6480; }
+body[data-page] .bookmark-button svg { width: 17px; height: 17px; }
+body[data-page] .card-eyebrow { color: #586177; font-size: 11px; line-height: 1.6; }
+body[data-page] .lesson-card h3 { color: #202b40; font-size: 21px; line-height: 1.4; }
+body[data-page] .lesson-card p { color: #465268; font-size: 15px; line-height: 1.8; min-height: 54px; }
+body[data-page] .card-meta { color: #505b70; font-size: 12px; line-height: 1.7; }
+body[data-page] .card-footer { color: #505b70; font-size: 12px; padding: 15px 0; }
+body[data-page] .card-footer a { color: #493ba6; font-size: 13px; font-weight: 600; }
+body[data-page] .card-footer a svg { width: 15px; height: 15px; }
+body[data-page] .level-dot { opacity: 1; }
+body[data-page] .path-banner h3 { color: #29344b; font-size: 16px; }
+body[data-page] .path-banner p { color: #505b70; font-size: 13px; line-height: 1.8; }
+body[data-page] .path-banner > a { color: #493ba6; font-size: 13px; font-weight: 600; }
+body[data-page] .site-footer { color: #505b70; font-size: 11px; flex-wrap: wrap; }
+body[data-page] .site-footer > span:last-child { font-size: 11px; }
+body[data-page] .empty-state { color: #465268; }
+body[data-page] .empty-state h3 { font-size: 21px; }
+body[data-page] .empty-state p { font-size: 15px; }
+body[data-page] .secondary-button { color: #493ba6; font-size: 14px; }
+body[data-page] .lesson-toolbar { gap: 16px; padding-top: 19px; padding-bottom: 19px; }
+body[data-page] .lesson-heading h1 { color: #202b40; font-size: 22px; }
+body[data-page] .lesson-category { color: #554285; font-size: 12px; max-width: 260px; }
+body[data-page] .lesson-heading > span:last-child { color: #505b70; font-size: 12px; }
+body[data-page] .back-directory { color: #493ba6; font-size: 13px; }
+body[data-page] .icon-button { color: #554b71; width: 38px; height: 38px; }
+body[data-page] .lesson-bottom { color: #505b70; font-size: 12px; flex-wrap: wrap; }
+body[data-page] .lesson-bottom > span { color: #505b70; font-size: 11px; }
+body[data-page] .lesson-step { color: #493ba6; }
+
+/* Independent labs: preserve feedback colors, code colors and diagram meaning. */
+html[data-csp-lesson] {
+  --ink: #172033;
+  --text: #172033;
+  --muted: #505b70;
+  --nl-muted: #505b70;
+}
+html[data-csp-lesson] body { font-size: 18px; line-height: 1.7; }
+html[data-csp-lesson] body :is(p, li, label, td, th) { font-size: 17px; line-height: 1.8; }
+html[data-csp-lesson] body :is(button, input, select, summary) { font-size: 15px; line-height: 1.5; }
+html[data-csp-lesson] body :is(pre, textarea) { font-size: 16px; line-height: 1.85; }
+html[data-csp-lesson] body :is(.lead, .intro > p, .hero-bottom p, .practice-hero p) { font-size: 18px; line-height: 1.85; }
+html[data-csp-lesson] body :is(.eyebrow, .kicker, .nl-eyebrow, .qmeta, .question-meta, .question-meta > span, .counter, .card-kicker, .source, .tag, .badge, .pill, .ced, .section-time) { font-size: 13px; line-height: 1.6; }
+html[data-csp-lesson] body :is(.small, small, .hint, .keyboard-hint, .prompt-label, .quiz-footnote, .round-note, .section-head p, .photo-caption, .question-note, .sidebar-note, .between-tip, .modal-note, .score-caption, .practice-footer, .header-note, .save-status, #save-status, .footer, footer, .topic-desc, .topic-path, .card-bottom, .card-bottom small, .topic-card .en, .nl-small, .nl-caption, .nl-range-ends, .nl-svg-caption, .indices, .photo-tag) { font-size: 14px; line-height: 1.75; }
+html[data-csp-lesson] body :is(.group-card p, .practice-card p, .practice-hero p, .practice-task label, .practice-footer, .kicker, .html-nav button, .html-pane h3, .practice-status, .practice-note, .practice-button, .practice-controls button, .practice-header a, .html-material) { color: #465268; }
+html[data-csp-lesson] body :is(.primary, .primary-button, .btn-primary, .practice-button.primary) { color: #fff; }
+html[data-csp-lesson] body .practice-controls .primary { color: #fff; }
+html[data-csp-lesson] body :is(.option, .option-text, .choice, .practice-option, .bank-word, .gap-sentence, .sentence, .concept-question, .answer-feedback, .feedback, .result-description, .result-card > p) { font-size: 17px; line-height: 1.8; }
+html[data-csp-lesson] body .question-stem { font-size: clamp(23px, 2.4vw, 30px); line-height: 1.65; }
+html[data-csp-lesson] body .scenario { font-size: clamp(22px, 2.3vw, 30px) !important; line-height: 1.65 !important; }
+html[data-csp-lesson] body :is(.group-card h3, .practice-section h3, .topic-card h3) { font-size: 22px; line-height: 1.45; }
+html[data-csp-lesson] body .study-table :is(th, td) { font-size: 16px; line-height: 1.8; }
+html[data-csp-lesson] body .study-table td:first-child { min-width: 190px; }
+html[data-csp-lesson] body :is(.nl-step, .nl-button, .nl-breadcrumb, .step, .step-label, .step-label small, .nav > a, .main-nav > button) { font-size: 14px; line-height: 1.6; }
+html[data-csp-lesson] body :is(.nl-story-main p, .nl-story-note p, .nl-feedback, .nl-concepts p) { font-size: 17px; line-height: 1.85; }
+html[data-csp-lesson] body .practice-editor { color: #f6f4ff; font-size: 16px; }
+html[data-csp-lesson] body .html-pane iframe { min-height: 400px; }
+html[data-csp-lesson] body .html-reference { height: 380px; }
+html[data-csp-lesson] body fieldset { min-width: 0; max-width: 100%; }
+html[data-csp-lesson] body fieldset :is(pre, label, legend) { max-width: 100%; overflow-wrap: anywhere; }
+html[data-csp-lesson] body fieldset pre { overflow-x: auto; }
+html[data-csp-lesson] body fieldset label > span { min-width: 0; overflow-wrap: anywhere; }
+html[data-csp-lesson="programming"] body .topic strong { font-size: 16px; line-height: 1.5; }
+html[data-csp-lesson="programming"] body .topic small { font-size: 13px; color: #505b70; }
+html[data-csp-lesson="programming"] body header { height: auto; min-height: 88px; gap: 25px; flex-wrap: wrap; padding-top: 15px; padding-bottom: 15px; }
+html[data-csp-lesson="network-media"] body .hero-bottom p { color: #eef2ff; }
+html[data-csp-lesson="network-media"] body .hero-tags span { font-size: 13px; color: #eef2ff; }
+
+/* The optional hint controls must be as legible as the English controls. */
+body .csp-hint-toggle, html[data-csp-lesson] body .csp-hint-toggle {
+  color: #44355f;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 11px;
+  min-height: 38px;
+}
+html[data-chinese-hints="true"] body .csp-zh-hint {
+  color: #584080;
+  font-size: .9em;
+  font-weight: 500;
+}
+html[data-embedded="false"] body .csp-direct-nav { height: 54px; font-size: 14px; }
+html[data-embedded="false"] body { padding-top: 54px; }
+html[data-embedded="false"] :is(.topbar, .site-header, .course-header) { top: 54px; }
+
+@media (max-width: 1190px) {
+  body[data-page] { --sidebar: 244px; }
+  body[data-page] .hero { grid-template-columns: 1fr 1fr; }
+  body[data-page] .hero h1 { font-size: 36px; }
+  body[data-page] .overview > div { flex-wrap: wrap; gap: 8px; }
+  body[data-page] .overview > div > span:last-child { width: 100%; font-size: 13px; }
+  body[data-page] .overview small { font-size: 11px; }
+  body[data-page] .section-title { flex-wrap: wrap; }
+  body[data-page] .search-box { width: 100%; }
+  html[data-csp-lesson] body .nl-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 780px) {
+  body[data-page] { --sidebar: 260px; }
+  body[data-page] .topbar { height: auto; min-height: 72px; padding: 12px 18px; gap: 12px; }
+  body[data-page] .topbar-right > span:not(.avatar) { display: none; }
+  body[data-page] .breadcrumb { font-size: 12px; }
+  body[data-page] .hero-copy > p { font-size: 16px; }
+  body[data-page] .lesson-heading > span:last-child { display: none; }
+  body[data-page] .lesson-bottom > span { display: none; }
+  body[data-page] .path-banner { flex-wrap: wrap; }
+  body[data-page] .path-banner > a { margin-left: 54px; }
+  html[data-csp-lesson] body :is(p, li, label, td, th, .option, .option-text, .choice, .practice-option, .bank-word, .gap-sentence) { font-size: 16px; }
+  html[data-csp-lesson] body :is(button, input, select, summary) { font-size: 15px; }
+  html[data-csp-lesson] body .study-table :is(th, td) { font-size: 15px; }
+}
+@media (max-width: 540px) {
+  body[data-page] .topbar-left { flex: 1; min-width: 0; gap: 8px; }
+  body[data-page] .breadcrumb { gap: 6px; font-size: 11px; max-width: none; }
+  body[data-page] .topbar-left > .breadcrumb { display: block; overflow: hidden; text-overflow: ellipsis; }
+  body[data-page] .topbar-right { flex-shrink: 0; }
+  body[data-page] .hero { grid-template-columns: 1fr; }
+  body[data-page] .hero h1 { font-size: 38px; }
+  body[data-page] .hero-note { display: block; font-size: 13px; }
+  body[data-page] .overview { gap: 10px; }
+  body[data-page] .overview > div + div { padding-left: 10px; }
+  body[data-page] .overview strong { font-size: 30px; }
+  body[data-page] .overview > div > span:last-child { font-size: 12px; }
+  body[data-page] .overview small { font-size: 10px; line-height: 1.6; }
+  body[data-page] h2 { font-size: 25px; }
+  body[data-page] .lesson-card { padding: 18px 17px 0; }
+  body[data-page] .card-main { padding-right: 0; }
+  body[data-page] .card-art { position: relative; inset: auto; width: 100%; height: 90px; margin: 10px 0 14px; }
+  body[data-page] .art-symbol { font-size: 31px; }
+  body[data-page] .card-eyebrow { font-size: 11px; }
+  body[data-page] .lesson-card h3 { font-size: 21px; }
+  body[data-page] .lesson-card p { font-size: 16px; max-width: none; line-height: 1.8; }
+  body[data-page] .card-meta { font-size: 12px; }
+  body[data-page] .lesson-kind { font-size: 12px; }
+  body[data-page] .card-footer { font-size: 12px; }
+  body[data-page] .card-footer a { font-size: 13px; }
+  body[data-page] .filter-tabs button { font-size: 12px; }
+  body[data-page] .result-count { font-size: 11px; }
+  body[data-page] .path-banner h3 { font-size: 17px; }
+  body[data-page] .path-banner p { font-size: 13px; max-width: none; }
+  body[data-page] .site-footer, body[data-page] .site-footer > span:last-child { font-size: 11px; }
+  body[data-page] .lesson-heading h1 { font-size: 18px; }
+  body[data-page] .lesson-category { font-size: 11px; white-space: normal; }
+  body[data-page] .lesson-actions .icon-button { width: 32px; height: 32px; }
+  body[data-page] .lesson-bottom { font-size: 12px; }
+  body .csp-hint-toggle { font-size: 11px; padding: 7px 9px; max-width: 150px; white-space: normal; }
+  html[data-csp-lesson] body .nl-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-csp-lesson] body .csp-direct-nav { font-size: 12px; padding-left: 12px; padding-right: 12px; }
+  html[data-csp-lesson] body .csp-direct-nav .csp-hint-toggle { font-size: 11px; max-width: 140px; }
+}
+@media print {
+  html[data-embedded="false"] body { padding-top: 0; }
+}
