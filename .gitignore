@@ -1,0 +1,17 @@
+.DS_Store
+**/.DS_Store
+**/__pycache__/
+**/*.pyc
+**/.venv/
+**/node_modules/
+.env
+**/.env
+tmp/
+.csp-work/
+.chart-data-*/
+*.zip
+backend/config.php
+backend/var/
+tests/.artifacts/
+teaching-materials/
+student-lottery/

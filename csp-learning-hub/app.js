@@ -42,7 +42,7 @@
   function categoryUrl(id) { return `index.html${id === 'all' ? '#catalog' : `?category=${id}#catalog`}`; }
   function renderSidebar() {
     $('#sidebar').innerHTML = `<a class="brand" href="index.html"><span class="brand-logo">${icon('code')}</span><span>CSP <b>Studio</b><small>EXPLORE. PRACTICE. CONNECT.</small></span></a>
-      <div class="sidebar-section-label">MY LEARNING SPACE</div><nav class="side-nav" aria-label="Main navigation"><a href="index.html#catalog" data-nav-category="all">${icon('grid')}<span>Resource directory</span><span class="side-count">${lessons.length}</span></a><a href="index.html?view=favorites#catalog" data-view-favorites>${icon('bookmark')}<span>Bookmarks</span><span class="side-count" id="favorite-count">${favorites.length}</span></a></nav>
+      <div class="sidebar-section-label">MY LEARNING SPACE</div><nav class="side-nav" aria-label="Main navigation"><a href="index.html#catalog" data-nav-category="all">${icon('grid')}<span>Resource directory</span><span class="side-count">${lessons.length}</span></a><a href="index.html?view=favorites#catalog" data-view-favorites>${icon('bookmark')}<span>Bookmarks</span><span class="side-count" id="favorite-count">${favorites.length}</span></a><a href="scores.html">${icon('layers')}<span>My scores</span></a><a href="account.html">${icon('compass')}<span>My account</span></a></nav>
       <div class="sidebar-section-label topics-label">KNOWLEDGE THEMES <span>04</span></div><nav class="side-nav category-nav" aria-label="KNOWLEDGE THEMES">${categories.filter(c => c.id !== 'all').map(c => `<a href="${categoryUrl(c.id)}" data-nav-category="${c.id}"><span class="category-icon ${c.color}">${icon(c.icon)}</span><span>${c.name}</span><span class="category-count">${lessons.filter(l => l.category === c.id).length}</span></a>`).join('')}</nav>
       <div class="sidebar-recent"><div class="sidebar-section-label">RECENTLY OPENED ${icon('clock')}</div><div id="recent-list">${recent.length ? recent.slice(0, 3).map(id => { const l = lessons.find(x => x.id === id); return `<a class="recent-item" href="${lessonUrl(l)}"><span></span><span>${escape(l.title)}</span>↗</a>`; }).join('') : '<p class="recent-empty">Your next exploration<br>will continue here.</p>'}</div></div>
       <div class="sidebar-bottom"><div class="studio-note"><span class="note-star">✦</span><h3>Understanding starts with doing.</h3><p>Every small exercise<br>connects to a bigger idea.</p><a href="learn.html?lab=binary">Start with the basics <span>→</span></a></div><div class="sidebar-footer"><span class="status-indicator"></span> Make room for curiosity <span>↗</span></div></div>`;
@@ -116,7 +116,7 @@
     button.setAttribute('aria-pressed', String(saved));
     button.setAttribute('aria-label', saved ? 'Remove this bookmark' : 'Bookmark this exercise');
   }
-  function learning() {
+  async function learning() {
     if (!currentLesson) {
       $('.lesson-toolbar').hidden = true; $('.frame-wrap').hidden = true; $('.lesson-bottom').hidden = true; $('#lesson-error').hidden = false; $('#breadcrumb-title').textContent = 'Exercise not found';
       return;
@@ -154,7 +154,15 @@
         if (match && match.id !== currentLesson.id) location.href = lessonUrl(match);
       } catch { /* The lesson remains usable if a linked external page opens. */ }
     });
-    frame.src = currentLesson.path;
+    const status = document.createElement('div');status.className='sync-shell';status.setAttribute('role','status');frame.closest('.frame-wrap').before(status);
+    window.addEventListener('message',event=>{if(event.origin===location.origin&&event.source===frame.contentWindow&&event.data?.type==='csp:save-status'){status.textContent=event.data.message;status.dataset.error=String(event.data.error);}});
+    try{
+      await window.CSPAccount.ready;
+      window.CSP_LESSON_STATE=await window.CSPAccount.lessonState(currentLesson.id);
+      let path=currentLesson.path;const requested=params.get('page');
+      if(requested){const url=new URL(requested,location.href),base=new URL(currentLesson.path,location.href);if(url.origin===location.origin&&url.pathname.startsWith(base.pathname.slice(0,base.pathname.lastIndexOf('/')+1))&&url.pathname.endsWith('.html'))path=url.href;}
+      frame.src=path;
+    }catch(error){$('#frame-loading').hidden=true;status.dataset.error='true';status.textContent=error.message+' Reload to try again.';}
   }
   renderSidebar();
   document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon); });

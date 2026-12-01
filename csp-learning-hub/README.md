@@ -17,15 +17,11 @@ The HTML challenge belongs to Networks & the internet. All three Python lessons 
 
 ## Preview and hosting
 
-This is a static HTML/CSS/JavaScript site. No dependency installation or build is required.
+The website uses PHP 8.3 and MariaDB for email/password accounts, account-specific progress and 57 assessment components across 15 lessons.
 
-```sh
-python3 -m http.server 8000
-```
+From the parent workspace, start `docker compose up -d --build`, then open http://127.0.0.1:8080/index.html. Use `account.html` to sign in or register and `scores.html` to see latest scores, best completed results and lesson progress. Teachers provisioned by the server CLI can view their assigned class and download CSV results.
 
-Open `http://localhost:8000/`. GitHub Pages can publish the root of the `main` branch. The repository has been created, but online publication must be verified after the files are uploaded.
-
-Bookmarks and progress stay in the current browser. English vocabulary and HTML practice use separate storage keys, preserving earlier records. The Python editors save `.py` source files; they do not execute Python.
+The PHP API requires the sibling private `backend/` directory. GitHub Pages and a Python static server cannot run the account system. See `../backend/DEPLOYMENT.md` for the local workflow and Hostinger shared-hosting layout. Email verification and reset-by-email are not enabled. Python editors download source code and do not execute it.
 
 ## Maintenance
 
@@ -37,7 +33,6 @@ Bookmarks and progress stay in the current browser. English vocabulary and HTML 
 - `assets/vocabulary-practice.js`: English definition matching, reverse matching, word-bank gaps and scenario practice.
 - `assets/python-lessons.js`, `python-practice.js`: Python concepts, demos, quizzes and source downloads.
 - `tools/check-site.py`: resource, catalog and JavaScript syntax validation. Requires Python 3 and Node.js.
-- `tools/build-lessons.py`: validation entry point; it does not overwrite translations with the old Chinese material.
 
 ```sh
 python3 tools/check-site.py

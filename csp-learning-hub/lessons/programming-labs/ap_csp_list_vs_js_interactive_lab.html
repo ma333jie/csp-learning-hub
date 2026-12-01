@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en" data-csp-lesson="programming-labs">
-<head>
-    <meta charset="UTF-8">
+<head><meta charset="UTF-8">
+<script src="../../assets/assessments.js"></script><script src="../../assets/progress.js"></script><link rel="stylesheet" href="../../assets/account.css">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AP CSP Lists · Step-by-Step Practice</title>
     <link rel="stylesheet" href="list-utilities.css">
@@ -69,7 +70,7 @@
 
         <!-- TAB 1: LEARN & PRACTICE -->
         <div id="section-learn" class="space-y-8">
-            
+
             <!-- Index Comparison Banner -->
             <div class="bg-amber-50 border-l-4 border-amber-500 p-4 sm:p-5 rounded-r-xl shadow-sm flex items-start gap-4">
                 <div class="bg-amber-500 text-white p-3 rounded-full flex-shrink-0">
@@ -97,7 +98,7 @@
                         <i class="fa-solid fa-rotate-left mr-1"></i> Reset Fruit List
                     </button>
                 </div>
-                
+
                 <div class="mt-6 overflow-x-auto pb-2">
                     <div id="visualizer-container" class="flex gap-4 min-w-max justify-start">
                         <!-- Dynamic rendering via JS -->
@@ -119,7 +120,7 @@
                         </div>
                         <h3 class="text-lg font-bold text-slate-900 mt-2">1. Accessing Elements</h3>
                         <p class="text-slate-600 text-sm mt-1">Reading a value at a specific index without modifying the list.</p>
-                        
+
                         <div class="mt-4 bg-slate-900 text-slate-100 p-4 rounded-xl text-xs space-y-2 code-font">
                             <div class="text-emerald-400 font-bold">// AP Pseudocode (Reading element)</div>
                             <div>myFruit ← fruitList[2] <span class="text-slate-400">// Assigns "banana" to myFruit</span></div>
@@ -135,8 +136,8 @@
                                     <div class="flex justify-between items-center mb-1">
                                         <label class="block text-xs font-semibold text-slate-700">AP Pseudocode:</label>
                                         <div class="flex gap-1">
-                                            
-                                            
+
+
                                         </div>
                                     </div>
                                     <input type="text" id="ex1-ap" class="w-full text-sm code-font px-3 py-2 border rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none">
@@ -184,8 +185,8 @@
                                     <div class="flex justify-between items-center mb-1">
                                         <label class="block text-xs font-semibold text-slate-700">AP Pseudocode:</label>
                                         <div class="flex gap-1">
-                                            
-                                            
+
+
                                         </div>
                                     </div>
                                     <input type="text" id="ex2-ap" class="w-full text-sm code-font px-3 py-2 border rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none">
@@ -245,7 +246,7 @@
                                     <div class="flex justify-between items-center mb-1">
                                         <label class="block text-xs font-semibold text-slate-700">AP Pseudocode:</label>
                                         <div class="flex gap-1">
-                                            
+
                                         </div>
                                     </div>
                                     <input type="text" id="ex3-ap" class="w-full text-sm code-font px-3 py-2 border rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none">
@@ -293,7 +294,7 @@
                                     <div class="flex justify-between items-center mb-1">
                                         <label class="block text-xs font-semibold text-slate-700">AP Pseudocode:</label>
                                         <div class="flex gap-1">
-                                            
+
                                         </div>
                                     </div>
                                     <input type="text" id="ex4-ap" class="w-full text-sm code-font px-3 py-2 border rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none">
@@ -354,7 +355,7 @@
                                 <div>
                                     <div class="flex justify-between items-center mb-1">
                                         <label class="block text-xs font-semibold text-slate-700">AP Pseudocode Loop Header:</label>
-                                        
+
                                     </div>
                                     <input type="text" id="ex5-ap" class="w-full text-sm code-font px-3 py-2 border rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none">
                                 </div>
@@ -673,7 +674,7 @@
           ...t.basics.map(([q,options,answer,explanation])=>({q,options,answer,explanation,level:'Start simple · AP'})),
           ...t.ids.map(i=>({...quizData[i], q:quizData[i].q.replace(/^\d+\. /,''),level:'Challenge'}))
         ]}));
-        const responses = groups.map(t=>t.questions.map(()=>null));
+        const responses = JSON.parse(CSPProgress.storage.getItem("listStepsResponses")||"null") || groups.map(t=>t.questions.map(()=>null));
         const graded = groups.map(()=>false);
         function make(tag,text,cls) { const e=document.createElement(tag); if(text!==undefined)e.textContent=text; if(cls)e.className=cls; return e; }
         function renderTopic(topicIndex) {
@@ -683,14 +684,14 @@
           group.questions.forEach((item,i)=>{
             if(i===0||i===2)container.append(make('h5',i===0?'A · Simple AP questions':'B · Apply & reason','font-bold pt-4 text-emerald-800'));
             const card=make('fieldset',undefined,'bg-slate-50 border border-slate-200 rounded-xl p-5');card.append(make('legend',`${item.level} · Question ${i+1}`,'font-bold'),make('pre',item.q,'whitespace-pre-wrap text-sm leading-relaxed mb-4'));
-            item.options.forEach((text,j)=>{const label=make('label',undefined,'flex gap-3 p-3 bg-white border rounded-lg mt-2 cursor-pointer');const radio=make('input');radio.type='radio';radio.name='topic'+topicIndex+'q'+i;radio.value=j;radio.checked=responses[topicIndex][i]===j;radio.onchange=()=>{responses[topicIndex][i]=j;invalidateFinal();if(graded[topicIndex]){graded[topicIndex]=false;renderTopic(topicIndex);}};label.append(radio,make('span',text,'text-sm code-font'));card.append(label);});
+            item.options.forEach((text,j)=>{const label=make('label',undefined,'flex gap-3 p-3 bg-white border rounded-lg mt-2 cursor-pointer');const radio=make('input');radio.type='radio';radio.name='topic'+topicIndex+'q'+i;radio.value=j;radio.checked=responses[topicIndex][i]===j;radio.onchange=()=>{responses[topicIndex][i]=j;CSPProgress.storage.setItem("listStepsResponses",JSON.stringify(responses));invalidateFinal();if(graded[topicIndex]){graded[topicIndex]=false;renderTopic(topicIndex);}};label.append(radio,make('span',text,'text-sm code-font'));card.append(label);});
             if(graded[topicIndex]){const correct=responses[topicIndex][i]===item.answer;card.append(make('p',(correct?'Correct. ':'Correct answer: '+item.options[item.answer]+'. ')+item.explanation,'mt-4 p-3 rounded-lg whitespace-pre-wrap '+(correct?'bg-emerald-100':'bg-rose-100')));}container.append(card);
           });
           const status=make('p',undefined,'font-bold');status.id='section-status-'+topicIndex;status.setAttribute('role','status');container.append(status);
           if(graded[topicIndex])status.textContent=`Section score: ${responses[topicIndex].filter((v,i)=>v===group.questions[i].answer).length} / ${group.questions.length}`;
           const controls=make('div',undefined,'flex flex-wrap gap-3');
           const grade=make('button','Grade this concept','bg-emerald-700 text-white rounded-lg px-5 py-3 font-bold');grade.type='button';grade.onclick=()=>submitTopic(topicIndex);
-          const reset=make('button','Reset these questions','bg-slate-100 rounded-lg px-5 py-3');reset.type='button';reset.onclick=()=>{responses[topicIndex].fill(null);invalidateFinal();graded[topicIndex]=false;renderTopic(topicIndex);};
+          const reset=make('button','Reset these questions','bg-slate-100 rounded-lg px-5 py-3');reset.type='button';reset.onclick=()=>{CSPProgress.newAttempt('assessment');responses[topicIndex].fill(null);CSPProgress.storage.setItem('listStepsResponses',JSON.stringify(responses));invalidateFinal();graded[topicIndex]=false;renderTopic(topicIndex);};
           controls.append(grade,reset);container.append(controls);
         }
         function submitTopic(index){const missing=responses[index].findIndex(v=>v===null);if(missing>=0){document.getElementById('section-status-'+index).textContent=`Answer question ${missing+1} before grading this concept.`;return;}graded[index]=true;renderTopic(index);}
@@ -704,7 +705,7 @@
           if(missing.length){result.append(make('p','Please complete the unanswered questions before receiving your final score.','font-bold'));missing.forEach(x=>{const link=make('a',groups[x.i].title+': '+x.count+' unanswered','block underline text-emerald-700 mt-2');link.href='#concept-'+x.i;result.append(link);});result.focus();return;}
           let score=0,total=0;const list=make('ul',undefined,'mt-3 space-y-1');
           groups.forEach((g,i)=>{graded[i]=true;renderTopic(i);const points=responses[i].filter((v,j)=>v===g.questions[j].answer).length;score+=points;total+=g.questions.length;list.append(make('li',g.title+': '+points+' / '+g.questions.length));});
-          result.append(make('p','Student: '+name,'font-bold text-lg'),make('p',`Final score: ${score} / ${total} (${Math.round(score/total*100)}%)`,'text-3xl font-extrabold text-emerald-800 mt-2'),list,make('p','Review the explanations under each concept to learn from your answers.','mt-3 text-slate-600'));result.focus();
+          CSPProgress.report('assessment',{points:score,max_points:total,answered:total,total,completed:true});result.append(make('p','Student: '+name,'font-bold text-lg'),make('p',`Final score: ${score} / ${total} (${Math.round(score/total*100)}%)`,'text-3xl font-extrabold text-emerald-800 mt-2'),list,make('p','Review the explanations under each concept to learn from your answers.','mt-3 text-slate-600'));result.focus();
         }
         window.onload=function(){document.getElementById("student-name").addEventListener("input",invalidateFinal);renderVisualizer();groups.forEach((_,i)=>renderTopic(i));};
     </script>

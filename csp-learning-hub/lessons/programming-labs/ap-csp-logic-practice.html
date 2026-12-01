@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en" data-csp-lesson="programming-labs">
-<head>
-  <meta charset="utf-8">
+<head><meta charset="utf-8">
+<script src="../../assets/assessments.js"></script><script src="../../assets/progress.js"></script><link rel="stylesheet" href="../../assets/account.css">
+
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>AP CSP Unit 3 Logic Practice</title>
@@ -248,7 +249,7 @@
           <div class="progress-label" id="scoreLabel">0 checked · 0 correct</div>
         </div>
         <div class="toolbar-row">
-          <button class="button ghost" id="showAllButton" type="button">Show all solutions</button>
+          <button class="button ghost" id="showAllButton" type="button">Show all solutions (unscored review)</button>
           <button class="button ghost" id="resetButton" type="button">Reset</button>
           <button class="button ghost" id="printButton" type="button">Print</button>
         </div>
@@ -675,6 +676,7 @@
           return;
         }
         state.checked[index] = true;
+        if(!state.solutionMode){const s=scoreData();CSPProgress.report("quiz",{points:s.correct,max_points:questions.length,answered:s.checked,total:questions.length,completed:s.checked===questions.length});}else{document.getElementById("feedbackRegion").textContent="Solution review is not scored. Reset to start a new attempt.";}
         state.stepShown[index] = Math.max(1, state.stepShown[index]);
         saveState();
         render();
@@ -714,13 +716,14 @@
     }
 
     function saveState() {
-      try { localStorage.setItem("apCspLogicPracticeState", JSON.stringify(state)); } catch (_) {}
+      try { CSPProgress.storage.setItem("apCspLogicPracticeState", JSON.stringify(state)); } catch (_) {}
     }
 
     function loadState() {
       try {
-        const saved = JSON.parse(localStorage.getItem("apCspLogicPracticeState"));
+        const saved = JSON.parse(CSPProgress.storage.getItem("apCspLogicPracticeState"));
         if (!saved || !Array.isArray(saved.selections) || saved.selections.length !== questions.length) return;
+        state.solutionMode=!!saved.solutionMode;
         state.current = Math.min(Math.max(Number(saved.current) || 0, 0), questions.length - 1);
         state.selections = saved.selections;
         state.checked = saved.checked;
@@ -729,6 +732,7 @@
     }
 
     document.getElementById("showAllButton").addEventListener("click", () => {
+      state.solutionMode=true;
       state.checked = Array(questions.length).fill(true);
       state.stepShown = questions.map(question => question.steps.length);
       state.selections = questions.map(question => question.answer);
@@ -738,6 +742,7 @@
 
     document.getElementById("resetButton").addEventListener("click", () => {
       if (!confirm("Reset every answer and explanation step?")) return;
+      CSPProgress.newAttempt("quiz");state.solutionMode=false;
       state.current = 0;
       state.selections = Array(questions.length).fill(null);
       state.checked = Array(questions.length).fill(false);

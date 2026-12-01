@@ -19,7 +19,7 @@
   let catalogTopic = 'all';
   let catalogUsage = 'all';
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+    const saved = JSON.parse(CSPProgress.storage.getItem(storageKey) || 'null');
     if (saved?.version === version) {
       state.assist = saved.assist === true;
       if (saved.attempts && typeof saved.attempts === 'object') {
@@ -47,7 +47,7 @@
     }
   } catch { canStore = false; }
   function save() {
-    try { localStorage.setItem(storageKey,JSON.stringify(state)); canStore = true; }
+    try { CSPProgress.storage.setItem(storageKey,JSON.stringify(state)); canStore = true; }
     catch { canStore = false; }
     const status = document.querySelector('#save-status');
     status.textContent = canStore ? 'Progress saved in this browser' : 'Storage is unavailable; you can still practice';
@@ -207,7 +207,7 @@
     if(!correct)state.wrong[q.id]={selected:[...selected],resolved:false};
     else if(state.wrong[q.id])state.wrong[q.id].resolved=true;
     if(completed(r.t)===5)state.best[r.t.id]=Math.max(state.best[r.t.id]||0,score(r.t));
-    save();
+    save();CSPProgress.report(r.t.id,{points:score(r.t),max_points:5,answered:completed(r.t),total:5,completed:completed(r.t)===5});
     const scrollY=window.scrollY;quiz(r.t,a.position);window.scrollTo(0,scrollY);
     announce(correct?'Correct.':`The correct answer is  ${letters(q.answer)}。Read the explanation.`);
     const feedback=document.querySelector('.feedback');feedback.setAttribute('tabindex','-1');feedback.focus({preventScroll:true});feedback.scrollIntoView({block:'nearest',behavior:'instant'});
@@ -235,12 +235,12 @@
     } else if(action==='restart'){
       const t=topics.find(t=>t.id===target.dataset.topic);if(!t)return;
       if(!window.confirm('Restart this group of  5  questions? Current answers will reset. Your best score and unresolved mistakes will remain.'))return;
-      state.attempts[t.id]={answers:{},drafts:{},position:0};save();location.hash=questionLink(t);render();
+      CSPProgress.newAttempt(t.id);state.attempts[t.id]={answers:{},drafts:{},position:0};save();location.hash=questionLink(t);render();
     } else if(action==='retry-question'){
       const q=byId.get(target.dataset.question);if(!q)return;const t=topicOf(q.id),a=attempt(t);delete a.answers[q.id];delete a.drafts[q.id];save();location.hash=questionLink(t,t.questions.indexOf(q));
     } else if(action==='reset'){
       if(!window.confirm('Reset all answers, mistakes and best scores for this exercise?'))return;
-      state=fresh();save();updateAssist();location.hash='home';render();announce('Exercise records cleared.');
+      topics.forEach(t=>CSPProgress.newAttempt(t.id));state=fresh();save();updateAssist();location.hash='home';render();announce('Exercise records cleared.');
     }
   });
   document.addEventListener('change',event=>{

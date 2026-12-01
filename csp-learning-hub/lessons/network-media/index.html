@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en" data-csp-lesson="network-media">
-<head>
-<meta charset="utf-8">
+<head><meta charset="utf-8">
+<script src="../../assets/assessments.js"></script><script src="../../assets/progress.js"></script><link rel="stylesheet" href="../../assets/account.css">
+
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="A seven-minute, after-video CSP practice worksheet about copper, fiber, Wi-Fi, binary data, and bandwidth. Simple English with optional Chinese word hints.">
 <title>Wires, Cables & Wi-Fi · CSP Practice</title>
@@ -95,7 +96,7 @@
       $(`#review-${m.id}`).hidden=false;
     });
     concepts.forEach(q=>{const values=checkedValues(q.id),ok=values.length===1&&q.options[values[0]][1];if(ok)score++;if(!values.length)unanswered++;status($(`#result-${q.id}`),ok,q.feedback);});
-    state.checked=true;state.dirty=false;$('#score-box').hidden=false;$('#score-heading').textContent=`${score} / 12 correct${score===12?' · Well done!':''}`;$('#score-detail').textContent=score===12?'You can compare the media and explain binary data, bandwidth, and physical limits.':`${unanswered?`${unanswered} question${unanswered===1?' needs':'s need'} an answer or exactly 2 choices. `:''}Read the feedback above, correct your choices, and check again.`;$('#score-fill').style.width=`${score/12*100}%`;$('#review-link').hidden=false;
+    CSPProgress.report('assessment',{points:score,max_points:12,answered:12-unanswered,total:12,completed:unanswered===0});state.checked=true;state.dirty=false;$('#score-box').hidden=false;$('#score-heading').textContent=`${score} / 12 correct${score===12?' · Well done!':''}`;$('#score-detail').textContent=score===12?'You can compare the media and explain binary data, bandwidth, and physical limits.':`${unanswered?`${unanswered} question${unanswered===1?' needs':'s need'} an answer or exactly 2 choices. `:''}Read the feedback above, correct your choices, and check again.`;$('#score-fill').style.width=`${score/12*100}%`;$('#review-link').hidden=false;
   });
   function openWords(term){$$('[data-term]').forEach(el=>el.classList.toggle('highlight',el.dataset.term===term));$('#word-dialog').showModal();if(term)$(`[data-term="${term}"]`).scrollIntoView({block:'nearest'});}
   $('#wordbank-open').addEventListener('click',()=>openWords());$('#wordbank-close').addEventListener('click',()=>$('#word-dialog').close());

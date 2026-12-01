@@ -22,7 +22,7 @@ function emptyState() {
 
 function readLabState() {
   try {
-    const saved = JSON.parse(sessionStorage.getItem(LAB_KEY));
+    const saved = JSON.parse(CSPProgress.storage.getItem(LAB_KEY));
     return saved && typeof saved === "object" ? saved : emptyState();
   } catch {
     return emptyState();
@@ -31,7 +31,7 @@ function readLabState() {
 
 function writeLabState(state) {
   try {
-    sessionStorage.setItem(LAB_KEY, JSON.stringify(state));
+    CSPProgress.storage.setItem(LAB_KEY, JSON.stringify(state));
   } catch {
     // The lab still works on the current page if storage is unavailable.
   }
@@ -166,6 +166,8 @@ function setupQuestions() {
       existing.correct = isCorrect;
       state.questions[id] = existing;
       writeLabState(state);
+      const answered=Object.values(state.questions).filter(q=>q.correct||q.attempts>=2).length;
+      CSPProgress.report("assessment",{points:getScore(state),max_points:100,answered,total:10,completed:answered===10});
 
       form.classList.remove("correct", "incorrect");
       renderQuestionState(form, existing);
@@ -778,7 +780,7 @@ function setupResults() {
 
   restart?.addEventListener("click", () => {
     try {
-      sessionStorage.removeItem(LAB_KEY);
+      CSPProgress.newAttempt("assessment");CSPProgress.storage.removeItem(LAB_KEY);
     } catch {
       // Continue to the home page even if storage cannot be cleared.
     }

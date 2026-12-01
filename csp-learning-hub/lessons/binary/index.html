@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en" data-csp-lesson="binary">
-  <head>
-    <meta charset="UTF-8" />
+  <head><meta charset="UTF-8" />
+<script src="../../assets/assessments.js"></script><script src="../../assets/progress.js"></script><link rel="stylesheet" href="../../assets/account.css">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BinaryTutor</title>
     <link rel="icon" href="data:," />
@@ -1271,7 +1272,7 @@
 
       function readStudent() {
         try {
-          return JSON.parse(localStorage.getItem(studentKey)) || {};
+          return JSON.parse(CSPProgress.storage.getItem(studentKey)) || {};
         } catch {
           return memoryStudent;
         }
@@ -1280,7 +1281,7 @@
       function saveStudent(student) {
         memoryStudent = student;
         try {
-          localStorage.setItem(studentKey, JSON.stringify(student));
+          CSPProgress.storage.setItem(studentKey, JSON.stringify(student));
         } catch {
           return;
         }
@@ -1294,7 +1295,7 @@
 
       function readScore() {
         try {
-          return Number(localStorage.getItem(scoreKey) || memoryScore || 0);
+          return Number(CSPProgress.storage.getItem(scoreKey) || memoryScore || 0);
         } catch {
           return memoryScore;
         }
@@ -1303,7 +1304,7 @@
       function writeScore(score) {
         memoryScore = score;
         try {
-          localStorage.setItem(scoreKey, String(score));
+          CSPProgress.storage.setItem(scoreKey, String(score));
         } catch {
           return;
         }
@@ -1311,7 +1312,7 @@
 
       function readPracticeScore() {
         try {
-          return Number(localStorage.getItem(practiceScoreKey) || 0);
+          return Number(CSPProgress.storage.getItem(practiceScoreKey) || 0);
         } catch {
           return practiceScore;
         }
@@ -1320,7 +1321,7 @@
       function writePracticeScore(score) {
         practiceScore = score;
         try {
-          localStorage.setItem(practiceScoreKey, String(score));
+          CSPProgress.storage.setItem(practiceScoreKey, String(score));
         } catch {
           return;
         }
@@ -1328,7 +1329,7 @@
 
       function readPracticeState() {
         try {
-          return JSON.parse(localStorage.getItem(practiceStateKey)) || {};
+          return JSON.parse(CSPProgress.storage.getItem(practiceStateKey)) || {};
         } catch {
           return {};
         }
@@ -1336,11 +1337,12 @@
 
       function writePracticeState(complete = false) {
         try {
-          localStorage.setItem(
+          CSPProgress.storage.setItem(
             practiceStateKey,
             JSON.stringify({
               score: practiceScore,
               questionNumber: practiceQuestionNumber,
+              value:practiceValue,mode:practiceMode,tries:practiceTries,locked:practiceLocked,
               complete
             })
           );
@@ -1501,21 +1503,21 @@
         document.querySelector("#practiceScore").textContent = `${practiceScore}/30`;
       }
 
-      function renderPracticeQuestion() {
+      function renderPracticeQuestion(restored = null) {
         document.querySelector("#practicePanel").classList.remove("hidden");
         const result = document.querySelector("#practiceResult");
         result.classList.add("hidden");
         result.classList.remove("ready");
-        practiceValue = randomPracticeValue();
-        practiceMode = Math.random() < 0.5 ? "binary-to-decimal" : "decimal-to-binary";
+        practiceValue = restored?.value ?? randomPracticeValue();
+        practiceMode = restored?.mode ?? (Math.random() < 0.5 ? "binary-to-decimal" : "decimal-to-binary");
         const binary = toBinary(practiceValue);
         const prompt = document.querySelector("#practicePrompt");
         const answer = document.querySelector("#practiceAnswer");
         const feedback = document.querySelector("#practiceFeedback");
         const nextButton = document.querySelector("#newQuestion");
         const checkButton = document.querySelector("#practiceForm button[type='submit']");
-        practiceTries = 0;
-        practiceLocked = false;
+        practiceTries = restored?.tries || 0;
+        practiceLocked = restored?.locked || false;
         practiceScratchBits = [0, 0, 0, 0, 0, 0];
         answer.value = "";
         answer.disabled = false;
@@ -1531,6 +1533,8 @@
           prompt.textContent = `Convert ${practiceValue} to binary.`;
           answer.placeholder = "Example: 101101";
         }
+        if(practiceLocked){answer.disabled=true;checkButton.disabled=true;nextButton.disabled=false;feedback.textContent='This question has already been graded. Continue to the next question.';}
+        else if(practiceTries)feedback.textContent='One attempt remains.';
         updatePracticeStatus();
         renderScratchTool();
         writePracticeState(false);
@@ -1550,6 +1554,7 @@
         const checkButton = document.querySelector("#practiceForm button[type='submit']");
         practiceLocked = true;
         practiceScore += points;
+        CSPProgress.report("practice",{points:practiceScore,max_points:30,answered:practiceQuestionNumber,total:6,completed:practiceQuestionNumber===6});
         writePracticeScore(practiceScore);
         writePracticeState(false);
         updatePracticeStatus();
@@ -1574,6 +1579,7 @@
       }
 
       function restartPractice() {
+        CSPProgress.newAttempt("practice");
         practiceQuestionNumber = 1;
         writePracticeScore(0);
         writePracticeState(false);
@@ -1594,7 +1600,7 @@
           if (isPracticeAnswerCorrect(response)) {
             finishPracticeQuestion(practicePoints, `Correct. +${practicePoints} points.`, "correct");
           } else if (practiceTries === 0) {
-            practiceTries = 1;
+            practiceTries = 1;writePracticeState(false);
             feedback.textContent = "Try again. You have one more try.";
             feedback.className = "feedback incorrect";
           } else {
@@ -1619,7 +1625,7 @@
           updatePracticeStatus();
           showPracticeResult(false);
         } else {
-          renderPracticeQuestion();
+          renderPracticeQuestion(practiceState);
         }
       }
 
@@ -1657,6 +1663,8 @@
             button.innerHTML = `<span class="choice-letter">${String.fromCharCode(65 + choiceIndex)}</span><span>${choice}</span>`;
             button.addEventListener("click", () => {
               quizAnswers[questionIndex] = choiceIndex;
+              CSPProgress.storage.setItem("binaryQuizAnswers",JSON.stringify(quizAnswers));
+              CSPProgress.report("quiz",{points:quizAnswers.reduce((sum,a,i)=>sum+(a===quizQuestions[i].answer?10:0),0),max_points:100,answered:quizAnswers.filter(a=>a!==null).length,total:10,completed:quizAnswers.every(a=>a!==null)});
               renderQuiz();
               if (quizAnswers.every((answer) => answer !== null)) {
                 document.querySelector("#resultCard").scrollIntoView({ behavior: "smooth" });
@@ -1691,13 +1699,14 @@
       }
 
       function restartQuiz() {
+        CSPProgress.newAttempt("quiz");CSPProgress.storage.removeItem("binaryQuizAnswers");
         quizAnswers = new Array(quizQuestions.length).fill(null);
         writeScore(0);
         renderQuiz();
       }
 
       function setupQuiz() {
-        quizAnswers = new Array(quizQuestions.length).fill(null);
+        quizAnswers = JSON.parse(CSPProgress.storage.getItem("binaryQuizAnswers")||"null") || new Array(quizQuestions.length).fill(null);
         document.querySelector("#resultRestart").addEventListener("click", restartQuiz);
         renderQuiz();
       }

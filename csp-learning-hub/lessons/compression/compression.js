@@ -73,8 +73,8 @@ function compressionQuestionPoints(id) {
   return Number(form?.dataset.points || 10);
 }
 function emptyCompressionState() { return { studentName: "", questions: {} }; }
-function readCompressionState() { try { const saved = JSON.parse(sessionStorage.getItem(COMPRESSION_STATE_KEY)); return saved && typeof saved === "object" ? saved : emptyCompressionState(); } catch { return emptyCompressionState(); } }
-function writeCompressionState(state) { try { sessionStorage.setItem(COMPRESSION_STATE_KEY, JSON.stringify(state)); } catch { /* The page still works until refresh. */ } }
+function readCompressionState() { try { const saved = JSON.parse(CSPProgress.storage.getItem(COMPRESSION_STATE_KEY)); return saved && typeof saved === "object" ? saved : emptyCompressionState(); } catch { return emptyCompressionState(); } }
+function writeCompressionState(state) { try { CSPProgress.storage.setItem(COMPRESSION_STATE_KEY, JSON.stringify(state)); } catch { /* The page still works until refresh. */ } }
 function compressionScore(state = readCompressionState()) { return COMPRESSION_QUESTION_IDS.reduce((total, id) => total + (state.questions[id]?.correct ? compressionQuestionPoints(id) : 0), 0); }
 function compressionCompleted(state = readCompressionState()) { return COMPRESSION_QUESTION_IDS.filter((id) => { const question = state.questions[id]; return question?.correct || question?.attempts >= 2; }).length; }
 
@@ -108,10 +108,10 @@ function setupCompressionAssessment() {
       if (!state.studentName) { nameFeedback.textContent = "Enter and save your name before answering."; nameInput.focus(); return; }
       const existing = state.questions[id] || { attempts: 0, correct: false }; if (existing.correct || existing.attempts >= 2) return;
       const selected = form.querySelector('input[name="answer"]:checked'); if (!selected) { feedback.textContent = "Choose an answer first."; return; }
-      existing.attempts += 1; existing.correct = selected.value === form.dataset.answer; state.questions[id] = existing; writeCompressionState(state); renderCompressionQuestion(form, existing); updateCompressionProgress();
+      existing.attempts += 1; existing.correct = selected.value === form.dataset.answer; state.questions[id] = existing; writeCompressionState(state); renderCompressionQuestion(form, existing); updateCompressionProgress(); CSPProgress.report("assessment",{points:compressionScore(state),max_points:100,answered:compressionCompleted(state),total:13,completed:compressionCompleted(state)===13});
     });
   });
-  document.querySelector("#resetCompressionAssessment")?.addEventListener("click", () => { try { sessionStorage.removeItem(COMPRESSION_STATE_KEY); } catch { /* Reload either way. */ } window.location.reload(); });
+  document.querySelector("#resetCompressionAssessment")?.addEventListener("click", () => { try { CSPProgress.newAttempt("assessment");CSPProgress.storage.removeItem(COMPRESSION_STATE_KEY); } catch { /* Reload either way. */ } window.location.reload(); });
 }
 
 setupRleLab();
