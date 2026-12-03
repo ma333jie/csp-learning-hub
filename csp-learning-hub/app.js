@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const lessons = window.CSP_LESSONS;
+  const allLessons = [...lessons, ...(window.CSP_LEGACY_LESSONS || [])];
   const categories = window.CSP_CATEGORIES;
   const $ = selector => document.querySelector(selector);
   const icons = {
@@ -37,20 +38,21 @@
   let category = categories.some(c => c.id === params.get('category')) ? params.get('category') : 'all';
   let view = params.get('view') === 'favorites' ? 'favorites' : 'all';
   let query = params.get('q') || '';
-  let currentLesson = page === 'lesson' ? lessons.find(l => l.id === params.get('lab')) : null;
-  function lessonUrl(lesson) { return `learn.html?lab=${encodeURIComponent(lesson.id)}`; }
+  let currentLesson = page === 'lesson' ? allLessons.find(l => l.id === params.get('lab')) : null;
+  function lessonUrl(lesson) { return lesson.path; }
   function categoryUrl(id) { return `index.html${id === 'all' ? '#catalog' : `?category=${id}#catalog`}`; }
   function renderSidebar() {
-    $('#sidebar').innerHTML = `<a class="brand" href="index.html"><span class="brand-logo">${icon('code')}</span><span>CSP <b>Studio</b><small>EXPLORE. PRACTICE. CONNECT.</small></span></a>
-      <div class="sidebar-section-label">MY LEARNING SPACE</div><nav class="side-nav" aria-label="Main navigation"><a href="index.html#catalog" data-nav-category="all">${icon('grid')}<span>Resource directory</span><span class="side-count">${lessons.length}</span></a><a href="index.html?view=favorites#catalog" data-view-favorites>${icon('bookmark')}<span>Bookmarks</span><span class="side-count" id="favorite-count">${favorites.length}</span></a><a href="scores.html">${icon('layers')}<span>My scores</span></a><a href="account.html">${icon('compass')}<span>My account</span></a></nav>
-      <div class="sidebar-section-label topics-label">KNOWLEDGE THEMES <span>04</span></div><nav class="side-nav category-nav" aria-label="KNOWLEDGE THEMES">${categories.filter(c => c.id !== 'all').map(c => `<a href="${categoryUrl(c.id)}" data-nav-category="${c.id}"><span class="category-icon ${c.color}">${icon(c.icon)}</span><span>${c.name}</span><span class="category-count">${lessons.filter(l => l.category === c.id).length}</span></a>`).join('')}</nav>
-      <div class="sidebar-recent"><div class="sidebar-section-label">RECENTLY OPENED ${icon('clock')}</div><div id="recent-list">${recent.length ? recent.slice(0, 3).map(id => { const l = lessons.find(x => x.id === id); return `<a class="recent-item" href="${lessonUrl(l)}"><span></span><span>${escape(l.title)}</span>↗</a>`; }).join('') : '<p class="recent-empty">Your next exploration<br>will continue here.</p>'}</div></div>
-      <div class="sidebar-bottom"><div class="studio-note"><span class="note-star">✦</span><h3>Understanding starts with doing.</h3><p>Every small exercise<br>connects to a bigger idea.</p><a href="learn.html?lab=binary">Start with the basics <span>→</span></a></div><div class="sidebar-footer"><span class="status-indicator"></span> Make room for curiosity <span>↗</span></div></div>`;
+    $('#sidebar').innerHTML = `<a class="brand" href="index.html"><span>CSP Studio</span><small>COMPUTER SCIENCE PRINCIPLES</small></a>
+      <nav class="side-nav" aria-label="Main navigation"><a href="index.html#catalog" data-nav-category="all"><span>Course directory</span><span class="side-count">${lessons.length}</span></a><a href="index.html?view=favorites#catalog" data-view-favorites><span>Bookmarks</span><span class="side-count" id="favorite-count">${favorites.length}</span></a><a href="scores.html" ${page==='scores'?'aria-current="page"':''}><span>My scores</span></a><a href="account.html" ${page==='account'?'aria-current="page"':''}><span>My account</span></a></nav>
+      <div class="sidebar-section-label">COURSE TOPICS</div><nav class="side-nav category-nav" aria-label="Course topics">${categories.filter(c => c.id !== 'all').map(c => `<a href="${categoryUrl(c.id)}" data-nav-category="${c.id}"><span>${c.name}</span><span class="category-count">${lessons.filter(l => l.category === c.id).length}</span></a>`).join('')}</nav>
+      ${(category==='programming'||currentLesson?.category==='programming')?`<div class="sidebar-section-label">PROGRAMMING UNITS</div><nav class="side-nav unit-nav" aria-label="Programming learning path">${lessons.filter(l=>l.pathOrder).map(l=>`<a href="${lessonUrl(l)}" ${currentLesson?.id===l.id?'aria-current="page"':''}><span>${escape(l.en.split(' · ')[1])}</span><small>${escape(l.title)}</small></a>`).join('')}</nav>`:''}
+      <div class="sidebar-recent"><div class="sidebar-section-label">RECENT LESSONS</div><div id="recent-list">${recent.length ? recent.slice(0, 3).map(id => { const l = allLessons.find(x => x.id === id); return `<a class="recent-item" href="${lessonUrl(l)}">${escape(l.title)}</a>`; }).join('') : '<p class="recent-empty">Your recent lessons will appear here.</p>'}</div></div>
+      <footer class="sidebar-footer">CSP Studio<br>Learn concepts. Trace code. Practice.</footer>`;
     updateSidebarActive();
   }
   function updateSidebarActive() {
     document.querySelectorAll('[data-nav-category]').forEach(a => {
-      const active = page === 'lesson' ? a.dataset.navCategory === currentLesson?.category : view !== 'favorites' && a.dataset.navCategory === category;
+      const active = page === 'lesson' ? a.dataset.navCategory === currentLesson?.category : page === 'directory' && view !== 'favorites' && a.dataset.navCategory === category;
       a.classList.toggle('active', active);
       if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
@@ -63,25 +65,30 @@
     favorites = favorites.includes(id) ? favorites.filter(x => x !== id) : [...favorites, id];
     storage.set('favorites', favorites);
     updateSidebarActive();
-    if (page === 'directory') renderCatalog(); else updateLessonBookmark();
+    if (page === 'directory') renderCatalog();
   }
   function renderFilters() {
     $('#filters').innerHTML = categories.map(c => `<button type="button" data-filter="${c.id}" aria-pressed="${category === c.id}">${c.name}${c.id === 'all' ? `<span>${lessons.length}</span>` : ''}</button>`).join('');
   }
-  function card(l, index) {
-    const c = categories.find(x => x.id === l.category);
-    const saved = favorites.includes(l.id);
-    return `<article class="lesson-card ${c.color}" style="--card-index:${index}"><div class="card-top"><span class="lesson-kind">${icon(c.icon)} ${l.type}</span><button type="button" class="bookmark-button${saved ? ' is-saved' : ''}" data-bookmark="${l.id}" aria-label="${saved ? 'Remove bookmark: ' : 'Bookmark: '}${escape(l.title)}" aria-pressed="${saved}" title="${saved ? 'Remove bookmark' : 'Bookmark exercise'}">${icon('bookmark')}</button></div><a class="card-main" href="${lessonUrl(l)}"><div class="card-art" aria-hidden="true"><span class="art-symbol">${escape(l.symbol)}</span><span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span><span class="art-tiny">${l.en.split(' ')[0].toUpperCase()}</span><span class="art-plus">+</span></div><div class="card-eyebrow">${escape(l.en)}</div><h3>${escape(l.title)}</h3><p>${escape(l.description)}</p></a><div class="card-meta"><span>${escape(l.meta)}</span></div><div class="card-footer"><span class="level-dot"></span><span>${l.level}</span><a href="${lessonUrl(l)}" aria-label="Start exercise: ${escape(l.title)}">Start exercise ${icon('arrow')}</a></div></article>`;
+  function courseRow(l,index) {
+    const saved=favorites.includes(l.id);
+    const sequence=l.pathOrder?`<strong>Lesson ${l.pathOrder}</strong>`:`<strong>Lesson ${index+1}</strong><small>${escape(l.type)}</small>`;
+    const stages=l.pathOrder?`<div class="course-links"><a href="${lessonUrl(l)}#concepts">Concepts</a><a href="${lessonUrl(l)}#examples">Code examples</a><a href="${lessonUrl(l)}#trace">Trace</a></div>`:'';
+    return `<tr><th scope="row" class="course-sequence">${sequence}</th><td class="course-description"><a class="course-title" href="${lessonUrl(l)}">${escape(l.title)}</a><p>${escape(l.description)}</p>${stages}</td><td class="course-resources"><span class="course-kind">${escape(l.type)}</span><p>${escape(l.meta)}</p><div class="course-actions"><a href="${lessonUrl(l)}${l.pathOrder?'#practice':''}">${l.pathOrder?'Practice questions':'Open lesson'} →</a><button type="button" class="bookmark-button${saved?' is-saved':''}" data-bookmark="${l.id}" aria-label="${saved?'Remove bookmark: ':'Bookmark: '}${escape(l.title)}" aria-pressed="${saved}">${saved?'★':'☆'}</button></div></td></tr>`;
   }
   function renderCatalog() {
     const term = query.trim().toLocaleLowerCase();
     const filtered = lessons.filter(l => (category === 'all' || l.category === category) && (view !== 'favorites' || favorites.includes(l.id)) && (!term || [l.title, l.en, l.description, l.meta, l.type, ...l.tags].join(' ').toLocaleLowerCase().includes(term)));
-    $('#lesson-grid').innerHTML = filtered.map(card).join('');
+    $('#lesson-grid').innerHTML = categories.filter(c=>c.id!=='all').map(c=>{const group=filtered.filter(l=>l.category===c.id);if(!group.length)return '';return `<section class="course-group" data-topic="${c.id}"><h3>${category==='all'?escape(c.name):'Lessons & practice'}</h3><div class="course-table-wrap"><table class="course-table"><caption class="visually-hidden">${escape(c.name)} lessons and practice resources</caption><thead><tr><th scope="col">Lesson</th><th scope="col">Lesson &amp; materials</th><th scope="col">Practice &amp; resources</th></tr></thead><tbody>${group.map(courseRow).join('')}</tbody></table></div></section>`;}).join('');
+    let intro=$('#programming-path-intro');
+    if(!intro){intro=document.createElement('section');intro.id='programming-path-intro';intro.className='programming-path-intro';$('#lesson-grid').before(intro);}
+    intro.hidden=category!=='programming'||view==='favorites'||!!term;
+    intro.innerHTML='<strong>Programming learning path</strong><p>12 units across seven sites. Each site starts with concepts, compares AP pseudocode and Python, then provides a prepared trace and multiple-choice practice.</p>';
     $('#empty-state').hidden = filtered.length > 0;
     $('#lesson-grid').hidden = filtered.length === 0;
     $('#result-count').textContent = `${filtered.length}  modules`;
-    $('#breadcrumb-title').textContent = view === 'favorites' ? 'Bookmarks' : 'Resource directory';
-    $('#catalog-title').textContent = view === 'favorites' ? 'Keep your curiosity close' : category === 'all' ? 'Choose your next step' : categories.find(c => c.id === category).name;
+    $('#breadcrumb-title').textContent = view === 'favorites' ? 'Bookmarks' : 'Course directory';
+    $('#catalog-title').textContent = view === 'favorites' ? 'Bookmarked lessons' : category === 'all' ? 'Course topics' : categories.find(c => c.id === category).name;
     const emptyTitle = $('#empty-state h3');
     const emptyDescription = $('#empty-state p');
     if (view === 'favorites' && !favorites.length) { emptyTitle.textContent = 'Keep interesting resources here'; emptyDescription.textContent = 'Click the bookmark on a resource card to save it.'; }
@@ -107,63 +114,6 @@
     $('#clear-filters').addEventListener('click', () => { category = 'all'; view = 'all'; query = ''; $('#search').value = ''; updateUrl(); renderCatalog(); });
     document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !e.metaKey && !e.ctrlKey) { e.preventDefault(); $('#search').focus(); } });
   }
-  function updateLessonBookmark() {
-    if (!currentLesson) return;
-    const saved = favorites.includes(currentLesson.id);
-    const button = $('#lesson-bookmark');
-    button.innerHTML = icon('bookmark');
-    button.classList.toggle('is-saved', saved);
-    button.setAttribute('aria-pressed', String(saved));
-    button.setAttribute('aria-label', saved ? 'Remove this bookmark' : 'Bookmark this exercise');
-  }
-  async function learning() {
-    if (!currentLesson) {
-      $('.lesson-toolbar').hidden = true; $('.frame-wrap').hidden = true; $('.lesson-bottom').hidden = true; $('#lesson-error').hidden = false; $('#breadcrumb-title').textContent = 'Exercise not found';
-      return;
-    }
-    recent = [currentLesson.id, ...recent.filter(id => id !== currentLesson.id)].slice(0, 6);
-    storage.set('recent', recent);
-    renderSidebar();
-    const c = categories.find(x => x.id === currentLesson.category);
-    document.title = `${currentLesson.title} · CSP Studio`;
-    $('#breadcrumb-title').textContent = c.name;
-    $('#lesson-category').innerHTML = `${icon(c.icon)} ${c.name}`;
-    $('#lesson-title').textContent = currentLesson.title;
-    $('#lesson-meta').textContent = currentLesson.meta;
-    $('#open-original').href = currentLesson.path;
-    $('#open-original').innerHTML = icon('external');
-    $('#focus-mode').innerHTML = icon('expand');
-    updateLessonBookmark();
-    $('#lesson-bookmark').addEventListener('click', () => toggleFavorite(currentLesson.id));
-    $('#focus-mode').addEventListener('click', () => { const focused = document.body.classList.toggle('focus-mode'); $('#focus-mode').setAttribute('aria-pressed', String(focused)); });
-    const index = lessons.indexOf(currentLesson);
-    const previous = lessons[index - 1]; const next = lessons[index + 1];
-    $('#previous-lesson').href = previous ? lessonUrl(previous) : 'index.html#catalog';
-    $('#previous-lesson').textContent = previous ? `← ${previous.title}` : '← Back to directory';
-    $('#next-lesson').href = next ? lessonUrl(next) : 'index.html#catalog';
-    $('#next-lesson').textContent = next ? `${next.title} →` : 'Explore more resources →';
-    const frame = $('#lesson-frame');
-    frame.title = `${currentLesson.title} · ${currentLesson.en}`;
-    frame.addEventListener('load', () => {
-      $('#frame-loading').hidden = true;
-      try {
-        const path = frame.contentWindow.location.pathname;
-        const rootPath = new URL('.', location.href).pathname;
-        if (path === `${rootPath}index.html`) { location.href = 'index.html#catalog'; return; }
-        const match = lessons.find(l => new URL(l.path, location.href).pathname === path);
-        if (match && match.id !== currentLesson.id) location.href = lessonUrl(match);
-      } catch { /* The lesson remains usable if a linked external page opens. */ }
-    });
-    const status = document.createElement('div');status.className='sync-shell';status.setAttribute('role','status');frame.closest('.frame-wrap').before(status);
-    window.addEventListener('message',event=>{if(event.origin===location.origin&&event.source===frame.contentWindow&&event.data?.type==='csp:save-status'){status.textContent=event.data.message;status.dataset.error=String(event.data.error);}});
-    try{
-      await window.CSPAccount.ready;
-      window.CSP_LESSON_STATE=await window.CSPAccount.lessonState(currentLesson.id);
-      let path=currentLesson.path;const requested=params.get('page');
-      if(requested){const url=new URL(requested,location.href),base=new URL(currentLesson.path,location.href);if(url.origin===location.origin&&url.pathname.startsWith(base.pathname.slice(0,base.pathname.lastIndexOf('/')+1))&&url.pathname.endsWith('.html'))path=url.href;}
-      frame.src=path;
-    }catch(error){$('#frame-loading').hidden=true;status.dataset.error='true';status.textContent=error.message+' Reload to try again.';}
-  }
   renderSidebar();
   document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon); });
   document.querySelectorAll('[data-menu]').forEach(b => { b.innerHTML = icon('menu'); b.addEventListener('click', () => { const open = document.body.classList.toggle('menu-open'); b.setAttribute('aria-expanded', String(open)); }); });
@@ -181,7 +131,7 @@
       e.preventDefault();
       if (favoritesLink) { view = 'favorites'; category = 'all'; }
       else { category = (filter || navCategory).dataset[filter ? 'filter' : 'navCategory']; view = 'all'; }
-      updateUrl(); renderCatalog(); closeMenu();
+      updateUrl(); renderSidebar(); renderCatalog(); closeMenu();
       if (navCategory || favoritesLink) $('#catalog').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
     }
   });
@@ -190,7 +140,7 @@
     const value = storage.get('favorites', []);
     favorites = Array.isArray(value) ? value.filter(id => validIds.has(id)) : [];
     updateSidebarActive();
-    if (page === 'directory') renderCatalog(); else updateLessonBookmark();
+    if (page === 'directory') renderCatalog();
   });
-  if (page === 'directory') directory(); else if (page === 'lesson') learning();
+  if (page === 'directory') directory();
 })();

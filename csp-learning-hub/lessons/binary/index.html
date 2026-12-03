@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="en" data-csp-lesson="binary">
+<html data-lesson-loading="true" lang="en" data-csp-lesson="binary">
   <head><meta charset="UTF-8" />
-<script src="../../assets/assessments.js"></script><script src="../../assets/progress.js"></script><link rel="stylesheet" href="../../assets/account.css">
+<link rel="stylesheet" href="../../assets/account.css?v=results-20261203-1">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BinaryTutor</title>
@@ -917,12 +917,14 @@
         }
       }
     </style>
-  <link rel="stylesheet" href="../../assets/lesson-theme.css">
-<link rel="stylesheet" href="../../assets/word-hints.css">
-<script src="../../assets/hint-terms.js" defer></script>
-<script src="../../assets/word-hints.js" defer></script>
-<script src="../../assets/lesson-bridge.js" defer></script>
-<link rel="stylesheet" href="../../assets/readability.css">
+  <link rel="stylesheet" href="../../assets/lesson-theme.css?v=results-20261203-1">
+<link rel="stylesheet" href="../../assets/word-hints.css?v=results-20261203-1">
+<script type="application/csp-lesson" src="../../assets/hint-terms.js?v=results-20261203-1" defer></script>
+<script type="application/csp-lesson" src="../../assets/word-hints.js?v=results-20261203-1" defer></script>
+
+<link rel="stylesheet" href="../../assets/readability.css?v=results-20261203-1">
+<link rel="stylesheet" href="../../assets/academic-lessons.css?v=results-20261203-1">
+<link rel="stylesheet" href="../../assets/lesson-page.css?v=results-20261203-1"><script src="../../assets/lesson-page.js?v=results-20261203-1" defer></script>
 </head>
   <body>
     <header class="topbar">
@@ -944,28 +946,10 @@
         <div class="intro">
           <p class="eyebrow">CSP Binary Activity</p>
           <h1>Binary Tutor</h1>
-          <p>Type your name. Then start.</p>
+          <p>Choose a lesson, explore the examples, then try a practice question.</p>
         </div>
 
-        <section class="student-card" aria-label="Student information">
-          <div>
-            <p class="eyebrow">Student Info</p>
-            <h2>Name and Grade</h2>
-          </div>
-          <form class="student-form" id="studentForm">
-            <label>
-              Name
-              <input id="studentName" name="studentName" type="text" autocomplete="name" required />
-            </label>
-            <label>
-              Grade
-              <input id="studentGrade" name="studentGrade" type="text" autocomplete="off" />
-            </label>
-          </form>
-          <p class="student-status" id="studentStatus" aria-live="polite"></p>
-        </section>
-
-        <div class="module-grid" aria-label="Activity modules">
+<div class="module-grid" aria-label="Activity modules">
           <article class="module-card">
             <span class="module-icon">01</span>
             <h2>Learn</h2>
@@ -988,15 +972,7 @@
       </section>
 
       <section class="page" id="learnPage">
-        <section class="panel locked-student" aria-label="Student">
-          <div>
-            <p class="eyebrow">Student</p>
-            <h2 class="student-display">Student name</h2>
-          </div>
-          <p class="grade-display">Grade</p>
-        </section>
-
-        <div class="grid-2">
+<div class="grid-2">
           <article class="panel">
             <p class="eyebrow">Start With Decimal</p>
             <h2>Decimal uses powers of 10</h2>
@@ -1075,15 +1051,7 @@
       </section>
 
       <section class="page" id="practicePage">
-        <section class="panel locked-student" aria-label="Student">
-          <div>
-            <p class="eyebrow">Student</p>
-            <h2 class="student-display">Student name</h2>
-          </div>
-          <p class="grade-display">Grade</p>
-        </section>
-
-        <div class="page-title">
+<div class="page-title">
           <p class="eyebrow">Binary and Decimal</p>
           <h1>Conversion Practice</h1>
           <p>Mixed questions. Numbers are less than 64.</p>
@@ -1122,15 +1090,7 @@
       </section>
 
       <section class="page" id="quizPage">
-        <section class="panel locked-student" aria-label="Student">
-          <div>
-            <p class="eyebrow">Student</p>
-            <h2 class="student-display">Student name</h2>
-          </div>
-          <p class="grade-display">Grade</p>
-        </section>
-
-        <div class="page-title">
+<div class="page-title">
           <p class="eyebrow">AP CSP Review</p>
           <h1>Multiple Choice Quiz</h1>
           <p>Answer 10 questions. Each correct answer is worth 10 points.</p>
@@ -1141,7 +1101,7 @@
         <section class="result-card" id="resultCard" aria-label="Final result">
           <p class="eyebrow">Final Result</p>
           <h2>Quiz Complete</h2>
-          <p id="completionMessage">Finish the quiz. Your name and score will show here.</p>
+          <p id="completionMessage">Finish the quiz to see your score here.</p>
           <button class="primary-btn" id="resultRestart" type="button">Restart Quiz</button>
         </section>
       </section>
@@ -1151,7 +1111,7 @@
       <p>BinaryTutor - one-file student activity</p>
     </footer>
 
-    <script>
+    <script type="application/csp-lesson">
       const bitWeights = [128, 64, 32, 16, 8, 4, 2, 1];
       const studentKey = "binaryTutorSingleStudentV2";
       const scoreKey = "binaryTutorSingleScoreV2";
@@ -1271,11 +1231,7 @@
       }
 
       function readStudent() {
-        try {
-          return JSON.parse(CSPProgress.storage.getItem(studentKey)) || {};
-        } catch {
-          return memoryStudent;
-        }
+        return {name:CSPProgress.user?.name || "Guest",grade:"",locked:true};
       }
 
       function saveStudent(student) {
@@ -1372,34 +1328,7 @@
         });
       }
 
-      function lockStudent() {
-        const nameInput = document.querySelector("#studentName");
-        const gradeInput = document.querySelector("#studentGrade");
-        const status = document.querySelector("#studentStatus");
-        const name = nameInput.value.trim();
-        const grade = gradeInput.value.trim();
-        if (!name) {
-          status.textContent = "Type your name first.";
-          nameInput.focus();
-          return false;
-        }
-        saveStudent({ name, grade, locked: true });
-        nameInput.disabled = true;
-        gradeInput.disabled = true;
-        status.textContent = "Name saved.";
-        setNavEnabled(true);
-        updateStudentDisplays();
-        return true;
-      }
-
       function showPage(page) {
-        const student = readStudent();
-        if (page !== "home" && (!student.locked || !student.name)) {
-          showPage("home");
-          document.querySelector("#studentStatus").textContent = "Type your name first.";
-          return;
-        }
-
         document.querySelectorAll(".page").forEach((section) => section.classList.remove("active"));
         document.querySelector(`#${page}Page`).classList.add("active");
         document.querySelectorAll(".nav-btn").forEach((button) => {
@@ -1410,28 +1339,10 @@
       }
 
       function setupHome() {
-        const student = readStudent();
-        const nameInput = document.querySelector("#studentName");
-        const gradeInput = document.querySelector("#studentGrade");
-        const status = document.querySelector("#studentStatus");
-        nameInput.value = student.name || "";
-        gradeInput.value = student.grade || "";
-        if (student.locked && student.name) {
-          nameInput.disabled = true;
-          gradeInput.disabled = true;
-          status.textContent = "Name saved.";
-          setNavEnabled(true);
-        } else {
-          nameInput.disabled = false;
-          gradeInput.disabled = false;
-          status.textContent = "";
-          setNavEnabled(false);
-        }
-
-        document.querySelector("#studentForm").addEventListener("submit", (event) => event.preventDefault());
+        setNavEnabled(true);
         document.querySelectorAll(".start-btn").forEach((button) => {
           button.addEventListener("click", () => {
-            if (lockStudent()) showPage(button.dataset.page);
+            showPage(button.dataset.page);
           });
         });
         document.querySelectorAll(".nav-btn").forEach((button) => {
@@ -1572,7 +1483,7 @@
         document.querySelector("#practicePanel").classList.add("hidden");
         result.classList.remove("hidden");
         result.classList.add("ready");
-        message.textContent = `${student.name} | ${formatGrade(student.grade)} | Practice Score: ${practiceScore}/30.`;
+        message.textContent = `${student.name} · Practice Score: ${practiceScore}/30.`;
         writePracticeScore(practiceScore);
         writePracticeState(true);
         if (shouldScroll) result.scrollIntoView({ behavior: "smooth" });
@@ -1635,11 +1546,11 @@
         const student = readStudent();
         if (answered !== quizQuestions.length) {
           card.classList.remove("ready");
-          message.textContent = "Finish the quiz. Your name and score will show here.";
+          message.textContent = "Finish the quiz to see your score here.";
           return;
         }
         card.classList.add("ready");
-        message.textContent = `${student.name} | ${formatGrade(student.grade)} | Score: ${score}/100. You completed the Binary lesson assessment.`;
+        message.textContent = `${student.name} · Score: ${score}/100. You completed the Binary lesson assessment.`;
       }
 
       function renderQuiz() {

@@ -80,14 +80,14 @@ try {
     }
     if($action==='scores'&&$method==='GET'){
         $u=require_user();$rows=query('SELECT * FROM attempts WHERE user_id=? ORDER BY updated_at DESC,id DESC',[$u['id']])->fetchAll();
-        respond(['lessons'=>summary($rows),'attempts'=>$rows]);
+        respond(['lessons'=>summary($rows),'archived_lessons'=>summary($rows,true),'attempts'=>$rows]);
     }
     if($action==='teacher'&&$method==='GET'){
         $u=require_user();if($u['role']!=='teacher')fail(403,'Teacher access is required.');
         if($u['class_code']==='')fail(403,'Assign a class code to this teacher before viewing class scores.');
         $students=query("SELECT id,name,email,class_code FROM users WHERE role='student' AND class_code=? ORDER BY name",[$u['class_code']])->fetchAll();
         $records=query("SELECT a.* FROM attempts a JOIN users u ON u.id=a.user_id WHERE u.role='student' AND u.class_code=? ORDER BY a.updated_at DESC",[$u['class_code']])->fetchAll();
-        foreach($students as &$student)$student['lessons']=summary(array_values(array_filter($records,fn($a)=>$a['user_id']===$student['id'])));
+        foreach($students as &$student){$own=array_values(array_filter($records,fn($a)=>$a['user_id']===$student['id']));$student['lessons']=summary($own);$student['archived_lessons']=summary($own,true);}
         respond(['class_code'=>$u['class_code'],'students'=>$students]);
     }
     fail(404,'Endpoint not found.');

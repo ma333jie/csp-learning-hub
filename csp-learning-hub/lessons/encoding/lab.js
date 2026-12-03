@@ -50,53 +50,7 @@ function updateSharedUI() {
     element.textContent = `${score} / 100`;
   });
   document.querySelectorAll("[data-student-name]").forEach((element) => {
-    element.textContent = state.studentName || "Student";
-  });
-}
-
-function requireStudentName() {
-  if (document.body.dataset.requiresName !== "true") return true;
-  const state = readLabState();
-  if (state.studentName) return true;
-  window.location.replace("index.html");
-  return false;
-}
-
-function setupHome() {
-  const form = document.querySelector("#nameForm");
-  const input = document.querySelector("#studentName");
-  const message = document.querySelector("#nameMessage");
-  if (!form || !input || !message) return;
-
-  const state = readLabState();
-  input.value = state.studentName || "";
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const name = input.value.trim();
-    if (!name) {
-      message.textContent = "Please enter your name before starting.";
-      input.focus();
-      return;
-    }
-    state.studentName = name;
-    writeLabState(state);
-    window.location.href = "text.html";
-  });
-
-  document.querySelectorAll("[data-needs-name]").forEach((link) => {
-    link.addEventListener("click", (event) => {
-      const currentName = input.value.trim() || readLabState().studentName;
-      if (!currentName) {
-        event.preventDefault();
-        message.textContent = "Enter your name first, then choose a section.";
-        input.focus();
-        return;
-      }
-      const currentState = readLabState();
-      currentState.studentName = currentName;
-      writeLabState(currentState);
-    });
+    element.textContent = CSPProgress.user?.name || "Guest";
   });
 }
 
@@ -769,8 +723,11 @@ function setupResults() {
   }).length;
 
   names.forEach((name) => {
-    name.textContent = state.studentName;
+    name.textContent = CSPProgress.user?.name || "Guest";
   });
+  const heading=document.querySelector('#resultHeading');
+  const player=CSPProgress.user?.name || 'Guest';
+  if(heading)heading.textContent=completed===QUESTION_IDS.length?`Lab complete, ${player}!`:`In progress, ${player}`;
   score.textContent = `${total} / 100`;
   if (note) {
     note.textContent = completed === QUESTION_IDS.length
@@ -790,8 +747,7 @@ function setupResults() {
 
 function initializeLab() {
   addCourseNavigation();
-  if (!requireStudentName()) return;
-  setupHome();
+
   setupQuestions();
   setupTextLab();
   setupAsciiTable();

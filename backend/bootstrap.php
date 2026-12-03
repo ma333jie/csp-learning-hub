@@ -105,9 +105,10 @@ function throttle(string $kind,string $identity): void {
         query('INSERT INTO login_limits(bucket,hits,started) VALUES(?,1,?)',[$bucket,$time]);
     }
 }
-function summary(array $attempts): array {
+function summary(array $attempts, bool $archived=false): array {
     $out=[];
     foreach(manifest() as $lesson){
+        if((bool)($lesson['archived']??false)!==$archived)continue;
         $required=array_values(array_filter($lesson['components'],fn($c)=>$c['required']));
         $max=array_sum(array_column($required,'max_score'));$latestPoints=0;$bestPoints=0;$answered=0;$total=0;$any=false;$anyBest=false;$finished=0;$components=[];
         foreach($lesson['components'] as $c){
@@ -124,6 +125,7 @@ function summary(array $attempts): array {
             }
             $components[]=$c+['latest'=>$latest,'best_points'=>$best,'attempt_count'=>count($records)];
         }
+        if($archived&&!$any)continue;
         $out[]=['id'=>$lesson['id'],'title'=>$lesson['title'],'category'=>$lesson['category'],'path'=>$lesson['path'],
             'status'=>!$any?'not_started':($finished===count($required)?'completed':'in_progress'),
             'latest_percent'=>$any?round(100*$latestPoints/$max,1):null,

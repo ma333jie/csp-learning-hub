@@ -80,21 +80,21 @@
       },
       {
         "id": "group-1-focused",
-        "title": "Devices, networks & the Web \u00b7 focused",
+        "title": "Devices, networks & the Web · focused",
         "max_score": 16,
         "total_questions": 16,
         "required": false
       },
       {
         "id": "group-2-focused",
-        "title": "Packets, addressing & transport \u00b7 focused",
+        "title": "Packets, addressing & transport · focused",
         "max_score": 18,
         "total_questions": 18,
         "required": false
       },
       {
         "id": "group-3-focused",
-        "title": "Performance, reliability & security \u00b7 focused",
+        "title": "Performance, reliability & security · focused",
         "max_score": 18,
         "total_questions": 18,
         "required": false
@@ -266,6 +266,203 @@
     ]
   },
   {
+    "id": "path-foundations",
+    "title": "Variables, types & expressions",
+    "category": "programming",
+    "path": "lessons/programming-path/foundations.html",
+    "components": [
+      {
+        "id": "unit-1",
+        "title": "Unit 1 · Variables & assignment",
+        "max_score": 6,
+        "total_questions": 6,
+        "required": true
+      },
+      {
+        "id": "unit-2",
+        "title": "Unit 2 · Data types & expressions",
+        "max_score": 6,
+        "total_questions": 6,
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "path-selection",
+    "title": "Logic & selection",
+    "category": "programming",
+    "path": "lessons/programming-path/selection.html",
+    "components": [
+      {
+        "id": "unit-3",
+        "title": "Unit 3 · Boolean expressions",
+        "max_score": 6,
+        "total_questions": 6,
+        "required": true
+      },
+      {
+        "id": "unit-4",
+        "title": "Unit 4 · Selection & branches",
+        "max_score": 6,
+        "total_questions": 6,
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "path-loops",
+    "title": "Loops & repetition",
+    "category": "programming",
+    "path": "lessons/programming-path/loops.html",
+    "components": [
+      {
+        "id": "unit-5",
+        "title": "Unit 5 · Count-controlled loops",
+        "max_score": 6,
+        "total_questions": 6,
+        "required": true
+      },
+      {
+        "id": "unit-6",
+        "title": "Unit 6 · Condition-controlled loops",
+        "max_score": 6,
+        "total_questions": 6,
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "path-lists",
+    "title": "Lists, operations & traversal",
+    "category": "programming",
+    "path": "lessons/programming-path/lists.html",
+    "components": [
+      {
+        "id": "unit-7",
+        "title": "Unit 7 · Lists & indexing",
+        "max_score": 6,
+        "total_questions": 6,
+        "required": true
+      },
+      {
+        "id": "unit-8",
+        "title": "Unit 8 · List operations",
+        "max_score": 6,
+        "total_questions": 6,
+        "required": true
+      },
+      {
+        "id": "unit-9",
+        "title": "Unit 9 · List traversal & search",
+        "max_score": 6,
+        "total_questions": 6,
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "path-functions",
+    "title": "Procedures & functions",
+    "category": "programming",
+    "path": "lessons/programming-path/functions.html",
+    "components": [
+      {
+        "id": "unit-10",
+        "title": "Unit 10 · Procedures & functions",
+        "max_score": 6,
+        "total_questions": 6,
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "path-random",
+    "title": "Randomness & simulation",
+    "category": "programming",
+    "path": "lessons/programming-path/random.html",
+    "components": [
+      {
+        "id": "unit-11",
+        "title": "Unit 11 · Randomness & simulation",
+        "max_score": 6,
+        "total_questions": 6,
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "path-algorithms",
+    "title": "Building algorithms",
+    "category": "programming",
+    "path": "lessons/programming-path/algorithms.html",
+    "components": [
+      {
+        "id": "unit-12",
+        "title": "Unit 12 · Building & testing algorithms",
+        "max_score": 6,
+        "total_questions": 6,
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "vocabulary",
+    "title": "CSP vocabulary",
+    "category": "vocabulary",
+    "path": "lessons/vocabulary/index.html",
+    "components": [
+      {
+        "id": "group-1",
+        "title": "Programs & list operations",
+        "max_score": 40,
+        "total_questions": 40,
+        "required": true
+      },
+      {
+        "id": "group-2",
+        "title": "Data & digital representation",
+        "max_score": 40,
+        "total_questions": 40,
+        "required": true
+      },
+      {
+        "id": "group-3",
+        "title": "Development, simulation & abstraction",
+        "max_score": 40,
+        "total_questions": 40,
+        "required": true
+      },
+      {
+        "id": "group-4",
+        "title": "Conditions & requirements",
+        "max_score": 40,
+        "total_questions": 40,
+        "required": true
+      },
+      {
+        "id": "group-5",
+        "title": "Data properties & relationships",
+        "max_score": 40,
+        "total_questions": 40,
+        "required": true
+      },
+      {
+        "id": "group-6",
+        "title": "Research, simulation & changes",
+        "max_score": 40,
+        "total_questions": 40,
+        "required": true
+      },
+      {
+        "id": "group-7",
+        "title": "Judgment, time & degree",
+        "max_score": 40,
+        "total_questions": 40,
+        "required": true
+      }
+    ]
+  },
+  {
     "id": "programming",
     "title": "Program studio",
     "category": "programming",
@@ -355,7 +552,8 @@
         "total_questions": 3,
         "required": true
       }
-    ]
+    ],
+    "archived": true
   },
   {
     "id": "logic",
@@ -370,7 +568,8 @@
         "total_questions": 21,
         "required": true
       }
-    ]
+    ],
+    "archived": true
   },
   {
     "id": "lists",
@@ -399,7 +598,8 @@
         "total_questions": 10,
         "required": true
       }
-    ]
+    ],
+    "archived": true
   },
   {
     "id": "lists-steps",
@@ -414,7 +614,8 @@
         "total_questions": 20,
         "required": true
       }
-    ]
+    ],
+    "archived": true
   },
   {
     "id": "python-variables",
@@ -429,7 +630,8 @@
         "total_questions": 7,
         "required": true
       }
-    ]
+    ],
+    "archived": true
   },
   {
     "id": "python-random",
@@ -444,7 +646,8 @@
         "total_questions": 7,
         "required": true
       }
-    ]
+    ],
+    "archived": true
   },
   {
     "id": "python-conditions",
@@ -459,63 +662,7 @@
         "total_questions": 7,
         "required": true
       }
-    ]
-  },
-  {
-    "id": "vocabulary",
-    "title": "CSP vocabulary",
-    "category": "vocabulary",
-    "path": "lessons/vocabulary/index.html",
-    "components": [
-      {
-        "id": "group-1",
-        "title": "Programs & list operations",
-        "max_score": 40,
-        "total_questions": 40,
-        "required": true
-      },
-      {
-        "id": "group-2",
-        "title": "Data & digital representation",
-        "max_score": 40,
-        "total_questions": 40,
-        "required": true
-      },
-      {
-        "id": "group-3",
-        "title": "Development, simulation & abstraction",
-        "max_score": 40,
-        "total_questions": 40,
-        "required": true
-      },
-      {
-        "id": "group-4",
-        "title": "Conditions & requirements",
-        "max_score": 40,
-        "total_questions": 40,
-        "required": true
-      },
-      {
-        "id": "group-5",
-        "title": "Data properties & relationships",
-        "max_score": 40,
-        "total_questions": 40,
-        "required": true
-      },
-      {
-        "id": "group-6",
-        "title": "Research, simulation & changes",
-        "max_score": 40,
-        "total_questions": 40,
-        "required": true
-      },
-      {
-        "id": "group-7",
-        "title": "Judgment, time & degree",
-        "max_score": 40,
-        "total_questions": 40,
-        "required": true
-      }
-    ]
+    ],
+    "archived": true
   }
 ]

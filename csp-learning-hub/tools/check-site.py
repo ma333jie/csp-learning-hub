@@ -75,7 +75,7 @@ def check_js(source: Path, text: str, label: str, module: bool = False) -> None:
     # Include literal references in markup produced by scripts; runtime templates
     # are counted and left for browser verification by check_url().
     for match in re.finditer(r"(?:href|src|poster)\s*=\s*[\"']([^\"']+)[\"']", text):
-        check_url(ROOT / "index.html" if source.name in {"account.js", "account-page.js", "scores-page.js"} else source, match.group(1), text.count("\n", 0, match.start()) + 1)
+        check_url(ROOT / "index.html" if source.name in {"account.js", "account-page.js", "scores-page.js"} else ROOT / "lessons/programming-path/foundations.html" if source.name=="programming-path.js" else source, match.group(1), text.count("\n", 0, match.start()) + 1)
     if not NODE or not text.strip():
         return
     with tempfile.NamedTemporaryFile("w", suffix=".mjs" if module else ".js", encoding="utf-8") as handle:
@@ -123,7 +123,7 @@ class SiteHTML(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "script" and self.script is not None:
-            if self.script_type in ("text/javascript", "application/javascript", "module"):
+            if self.script_type in ("text/javascript", "application/javascript", "module", "application/csp-lesson"):
                 check_js(self.source, "".join(self.script), f"inline script at line {self.script_line}", self.script_type == "module")
             self.script = None
         if tag == "style" and self.style is not None:

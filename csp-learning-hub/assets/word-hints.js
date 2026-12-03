@@ -66,7 +66,7 @@
     return b;
   }
   window.CSPWordHints = { set: setHints, makeToggle };
-  if (!embedded) {
+  if (!embedded && !window.CSP_DIRECT_LESSON) {
     const host = document.querySelector('.topbar-right') || document.querySelector('.csp-direct-nav');
     if (host) host.prepend(makeToggle());
   }

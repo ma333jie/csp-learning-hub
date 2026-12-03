@@ -1,4 +1,4 @@
-/* Stable resource ids; Chinese fields are optional word hints only. */
+/* Active directory plus prior lessons retained for existing learning records. */
 window.CSP_CATEGORIES = [
   {
     "id": "all",
@@ -188,6 +188,167 @@ window.CSP_LESSONS = [
     "zh": "网页"
   },
   {
+    "id": "path-foundations",
+    "category": "programming",
+    "title": "Variables, types & expressions",
+    "en": "Site 01 · Units 1–2",
+    "description": "Give values names, work with data types, and evaluate expressions in AP pseudocode and Python.",
+    "path": "lessons/programming-path/foundations.html",
+    "type": "Learning path",
+    "meta": "Units 1–2 · AP pseudocode + Python · 12 questions",
+    "tags": [
+      "programming",
+      "Python",
+      "pseudocode",
+      "variables,",
+      "types",
+      "expressions"
+    ],
+    "level": "Foundation",
+    "symbol": "01",
+    "pathOrder": 1
+  },
+  {
+    "id": "path-selection",
+    "category": "programming",
+    "title": "Logic & selection",
+    "en": "Site 02 · Units 3–4",
+    "description": "Build Boolean conditions, test boundaries, and choose the correct branch.",
+    "path": "lessons/programming-path/selection.html",
+    "type": "Learning path",
+    "meta": "Units 3–4 · AP pseudocode + Python · 12 questions",
+    "tags": [
+      "programming",
+      "Python",
+      "pseudocode",
+      "logic",
+      "selection"
+    ],
+    "level": "Foundation",
+    "symbol": "02",
+    "pathOrder": 2
+  },
+  {
+    "id": "path-loops",
+    "category": "programming",
+    "title": "Loops & repetition",
+    "en": "Site 03 · Units 5–6",
+    "description": "Trace fixed-count loops and condition-controlled loops, including zero iterations and stopping rules.",
+    "path": "lessons/programming-path/loops.html",
+    "type": "Learning path",
+    "meta": "Units 5–6 · AP pseudocode + Python · 12 questions",
+    "tags": [
+      "programming",
+      "Python",
+      "pseudocode",
+      "loops",
+      "repetition"
+    ],
+    "level": "Build on it",
+    "symbol": "03",
+    "pathOrder": 3
+  },
+  {
+    "id": "path-lists",
+    "category": "programming",
+    "title": "Lists, operations & traversal",
+    "en": "Site 04 · Units 7–9",
+    "description": "Connect AP and Python indices, edit lists, and build counting and search algorithms.",
+    "path": "lessons/programming-path/lists.html",
+    "type": "Learning path",
+    "meta": "Units 7–9 · AP pseudocode + Python · 18 questions",
+    "tags": [
+      "programming",
+      "Python",
+      "pseudocode",
+      "lists,",
+      "operations",
+      "traversal"
+    ],
+    "level": "Build on it",
+    "symbol": "04",
+    "pathOrder": 4
+  },
+  {
+    "id": "path-functions",
+    "category": "programming",
+    "title": "Procedures & functions",
+    "en": "Site 05 · Unit 10",
+    "description": "Pass arguments, return results, and reuse a calculation through a clear interface.",
+    "path": "lessons/programming-path/functions.html",
+    "type": "Learning path",
+    "meta": "Unit 10 · AP pseudocode + Python · 6 questions",
+    "tags": [
+      "programming",
+      "Python",
+      "pseudocode",
+      "procedures",
+      "functions"
+    ],
+    "level": "Build on it",
+    "symbol": "05",
+    "pathOrder": 5
+  },
+  {
+    "id": "path-random",
+    "category": "programming",
+    "title": "Randomness & simulation",
+    "en": "Site 06 · Unit 11",
+    "description": "Explore random ranges, repeated trials, and the difference between possible and guaranteed outcomes.",
+    "path": "lessons/programming-path/random.html",
+    "type": "Learning path",
+    "meta": "Unit 11 · AP pseudocode + Python · 6 questions",
+    "tags": [
+      "programming",
+      "Python",
+      "pseudocode",
+      "randomness",
+      "simulation"
+    ],
+    "level": "Build on it",
+    "symbol": "06",
+    "pathOrder": 6
+  },
+  {
+    "id": "path-algorithms",
+    "category": "programming",
+    "title": "Building algorithms",
+    "en": "Site 07 · Unit 12",
+    "description": "Combine programming structures, state assumptions, and test a complete algorithm.",
+    "path": "lessons/programming-path/algorithms.html",
+    "type": "Learning path",
+    "meta": "Unit 12 · AP pseudocode + Python · 6 questions",
+    "tags": [
+      "programming",
+      "Python",
+      "pseudocode",
+      "building",
+      "algorithms"
+    ],
+    "level": "Build on it",
+    "symbol": "07",
+    "pathOrder": 7
+  },
+  {
+    "id": "vocabulary",
+    "category": "vocabulary",
+    "title": "CSP vocabulary",
+    "en": "CSP vocabulary",
+    "description": "Build a working vocabulary through English definitions, examples and practice.",
+    "path": "lessons/vocabulary/index.html",
+    "type": "Word practice",
+    "meta": "70 core terms · Word by word",
+    "tags": [
+      "vocabulary",
+      "word"
+    ],
+    "level": "Foundation",
+    "symbol": "Ab",
+    "zh": "词汇"
+  }
+];
+window.CSP_LEGACY_LESSONS = [
+  {
     "id": "programming",
     "category": "programming",
     "title": "Program studio",
@@ -202,7 +363,8 @@ window.CSP_LESSONS = [
     ],
     "level": "Review",
     "symbol": "{ }",
-    "zh": "编程"
+    "zh": "编程",
+    "archived": true
   },
   {
     "id": "logic",
@@ -222,7 +384,8 @@ window.CSP_LESSONS = [
     ],
     "level": "Review",
     "symbol": "&&",
-    "zh": "逻辑"
+    "zh": "逻辑",
+    "archived": true
   },
   {
     "id": "lists",
@@ -240,7 +403,8 @@ window.CSP_LESSONS = [
     ],
     "level": "Foundation",
     "symbol": "[ ]",
-    "zh": "列表"
+    "zh": "列表",
+    "archived": true
   },
   {
     "id": "lists-steps",
@@ -260,7 +424,8 @@ window.CSP_LESSONS = [
     ],
     "level": "Explore",
     "symbol": "i++",
-    "zh": "列表操作"
+    "zh": "列表操作",
+    "archived": true
   },
   {
     "id": "python-variables",
@@ -277,7 +442,8 @@ window.CSP_LESSONS = [
     ],
     "level": "Foundation",
     "symbol": "x =",
-    "zh": "变量"
+    "zh": "变量",
+    "archived": true
   },
   {
     "id": "python-random",
@@ -294,7 +460,8 @@ window.CSP_LESSONS = [
     ],
     "level": "Foundation",
     "symbol": "π",
-    "zh": "随机数"
+    "zh": "随机数",
+    "archived": true
   },
   {
     "id": "python-conditions",
@@ -313,23 +480,7 @@ window.CSP_LESSONS = [
     ],
     "level": "Foundation",
     "symbol": "if",
-    "zh": "条件判断"
-  },
-  {
-    "id": "vocabulary",
-    "category": "vocabulary",
-    "title": "CSP vocabulary",
-    "en": "CSP vocabulary",
-    "description": "Build a working vocabulary through English definitions, examples and practice.",
-    "path": "lessons/vocabulary/index.html",
-    "type": "Word practice",
-    "meta": "70 core terms · Word by word",
-    "tags": [
-      "vocabulary",
-      "word"
-    ],
-    "level": "Foundation",
-    "symbol": "Ab",
-    "zh": "词汇"
+    "zh": "条件判断",
+    "archived": true
   }
 ];

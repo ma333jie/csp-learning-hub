@@ -27,7 +27,7 @@ assert all(l['status']=='not_started' and l['latest_percent'] is None for l in a
 record=dict(id=str(uuid.uuid4()),lesson_id='python-variables',component_id='quiz',points=0,max_points=7,answered=3,total=7,completed=False,revision=1,expected_user=uid)
 a.call('attempt',{**record,'max_points':10},422);a.call('attempt',{**record,'points':8},422);a.call('attempt',{**record,'completed':True},422)
 a.call('attempt',record);a.call('attempt',record);a.call('attempt',{**record,'revision':2,'points':2,'answered':7,'completed':True})
-rows=a.call('scores');lesson=next(l for l in rows['lessons'] if l['id']=='python-variables');assert lesson['status']=='completed' and lesson['latest_percent']==28.6 and len(rows['attempts'])==1
+rows=a.call('scores');lesson=next(l for l in rows['archived_lessons'] if l['id']=='python-variables');assert lesson['status']=='completed' and lesson['latest_percent']==28.6 and len(rows['attempts'])==1
 assert a.call('attempt',{**record,'revision':1})['duplicate']
 a.call('progress',dict(expected_user=uid,lesson_id='python-variables',state={'draft':'hello'}));assert a.call('progress',query='&lesson=python-variables')['state']['draft']=='hello'
 b=Client();b.register('two');b.call('attempt',record,409);b.call('progress',dict(expected_user=uid,lesson_id='python-variables',state={}),409)
@@ -35,13 +35,21 @@ assert b.call('scores')['attempts']==[] and b.call('progress',query='&lesson=pyt
 b.call('teacher',expected=403)
 # Zero is a real submitted score, not an unstarted lesson.
 a.call('attempt',{**record,'id':str(uuid.uuid4()),'answered':7,'completed':True,'revision':1})
-l=next(l for l in a.call('scores')['lessons'] if l['id']=='python-variables');assert l['latest_percent']==0 and l['best_percent']==28.6
+l=next(l for l in a.call('scores')['archived_lessons'] if l['id']=='python-variables');assert l['latest_percent']==0 and l['best_percent']==28.6
 # All manifest components accept their declared denominators, including zero scores.
 manifest=json.load(open('backend/assessments.json'))
 for lesson in manifest:
     for c in lesson['components']:
         b.call('attempt',dict(id=str(uuid.uuid4()),lesson_id=lesson['id'],component_id=c['id'],points=0,max_points=c['max_score'],answered=c['total_questions'],total=c['total_questions'],completed=True,revision=1,expected_user=b.user['id']))
-assert all(l['status']=='completed' for l in b.call('scores')['lessons'])
+saved=b.call('scores')
+assert len(saved['lessons'])==15 and len(saved['archived_lessons'])==7
+assert all(l['status']=='completed' for l in saved['lessons']+saved['archived_lessons'])
+assert not any(l['id']=='python-variables' for l in saved['lessons'])
+assert next(l for l in saved['lessons'] if l['id']=='path-foundations')['required_components']==2
+assert next(l for l in saved['lessons'] if l['id']=='path-lists')['required_components']==3
+# New pathway progress and scores are separate from historical course records.
+assert a.call('progress',query='&lesson=path-foundations')['state']=={}
+assert all(l['status']=='not_started' for l in a.call('scores')['lessons'])
 a.call('logout',{});a.call('scores',expected=401)
 a.call('login',dict(email=prefix+'-one@example.test',password='bad'),401)
 a.call('login',dict(email=prefix+'-one@example.test',password='GoodPassword123!'));assert a.user['id']==uid
@@ -58,5 +66,6 @@ subprocess.run(['docker','compose','exec','-T','web','php','backend/manage.php',
 other=Client();other.register('other','TEST-B')
 classroom=teacher.call('teacher');assert {s['id'] for s in classroom['students']}=={uid,b.user['id']}
 assert all(s['class_code']=='TEST-A' for s in classroom['students'])
+assert any(s['archived_lessons'] for s in classroom['students'])
 print('PASS: teacher role cannot be self-selected; teacher sees only assigned class.')
 subprocess.run(['docker','compose','exec','-T','web','php','tests/cleanup.php'],check=True)

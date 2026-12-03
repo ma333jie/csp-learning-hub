@@ -79,7 +79,7 @@ function compressionScore(state = readCompressionState()) { return COMPRESSION_Q
 function compressionCompleted(state = readCompressionState()) { return COMPRESSION_QUESTION_IDS.filter((id) => { const question = state.questions[id]; return question?.correct || question?.attempts >= 2; }).length; }
 
 function updateCompressionProgress() {
-  const state = readCompressionState(); const score = compressionScore(state); const completed = compressionCompleted(state); const studentName = state.studentName || "Student";
+  const state = readCompressionState(); const score = compressionScore(state); const completed = compressionCompleted(state); const studentName = CSPProgress.user?.name || "Guest";
   document.querySelector("#compressionHeaderScore").textContent = `${score} / 100`;
   document.querySelector("#compressionResultScore").textContent = `${score} / 100`;
   document.querySelectorAll("[data-compression-student]").forEach((element) => { element.textContent = studentName; });
@@ -88,11 +88,6 @@ function updateCompressionProgress() {
   document.querySelector("#compressionResultCard").hidden = completed !== questionCount;
 }
 
-function setupCompressionName() {
-  const form = document.querySelector("#compressionNameForm"); const input = document.querySelector("#compressionStudentName"); const feedback = document.querySelector("#compressionNameFeedback"); if (!form || !input || !feedback) return;
-  const state = readCompressionState(); input.value = state.studentName || ""; if (state.studentName) feedback.textContent = `Ready, ${state.studentName}.`;
-  form.addEventListener("submit", (event) => { event.preventDefault(); const name = input.value.trim(); if (!name) { feedback.textContent = "Enter your name before beginning the assessment."; input.focus(); return; } const current = readCompressionState(); current.studentName = name; writeCompressionState(current); feedback.textContent = `Ready, ${name}.`; updateCompressionProgress(); });
-}
 function disableCompressionQuestion(form) { form.querySelectorAll("input, button[type='submit']").forEach((control) => { control.disabled = true; }); }
 function renderCompressionQuestion(form, questionState) {
   if (!questionState) return; const feedback = form.querySelector(".compression-question-feedback"); form.classList.remove("correct", "incorrect");
@@ -101,11 +96,9 @@ function renderCompressionQuestion(form, questionState) {
   else { form.classList.add("incorrect"); feedback.textContent = "Not yet. You have one attempt remaining."; }
 }
 function setupCompressionAssessment() {
-  const nameInput = document.querySelector("#compressionStudentName"); const nameFeedback = document.querySelector("#compressionNameFeedback");
   document.querySelectorAll("[data-compression-question]").forEach((form) => {
     const id = form.dataset.compressionQuestion; renderCompressionQuestion(form, readCompressionState().questions[id]);
     form.addEventListener("submit", (event) => { event.preventDefault(); const state = readCompressionState(); const feedback = form.querySelector(".compression-question-feedback");
-      if (!state.studentName) { nameFeedback.textContent = "Enter and save your name before answering."; nameInput.focus(); return; }
       const existing = state.questions[id] || { attempts: 0, correct: false }; if (existing.correct || existing.attempts >= 2) return;
       const selected = form.querySelector('input[name="answer"]:checked'); if (!selected) { feedback.textContent = "Choose an answer first."; return; }
       existing.attempts += 1; existing.correct = selected.value === form.dataset.answer; state.questions[id] = existing; writeCompressionState(state); renderCompressionQuestion(form, existing); updateCompressionProgress(); CSPProgress.report("assessment",{points:compressionScore(state),max_points:100,answered:compressionCompleted(state),total:13,completed:compressionCompleted(state)===13});
@@ -117,6 +110,6 @@ function setupCompressionAssessment() {
 setupRleLab();
 setupHuffmanLab();
 setupFormatPicker();
-setupCompressionName();
+
 setupCompressionAssessment();
 updateCompressionProgress();
